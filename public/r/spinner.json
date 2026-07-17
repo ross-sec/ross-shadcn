@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "An indeterminate loading indicator.",
+  "dependencies": [
+    "@remixicon/react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/spinner.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { RiLoaderLine } from \"@remixicon/react\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<typeof RiLoaderLine>) {\n  return (\n    <RiLoaderLine data-slot=\"spinner\" role=\"status\" aria-label=\"Loading\" className={cn(\"size-4 animate-spin\", className)} {...props} />\n  )\n}\n\nexport { Spinner }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
