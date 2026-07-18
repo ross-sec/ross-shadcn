@@ -1,0 +1,193 @@
+<!-- @dsCard group="Glass" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HyperspeedHero — Forge Glass</title>
+<!-- The design system's single styling contract. Every forge-* class and
+     var(--*) token used below is defined here. No local look overrides it. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/flex/spacing/positioning). The component *look*
+     — glass, lava, type — comes entirely from the contract classes above.
+     WebGL cannot run in this static card, so the light-tunnel is a pure-CSS
+     approximation built from the same lava tokens the real engine reads. */
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem; }
+
+  /* Each labeled block in the spec sheet */
+  .spec { margin-top: 2.25rem; }
+  .spec > .forge-eyebrow { display: block; margin-bottom: 0.85rem; }
+
+  /* ── The hero stage: obsidian frame that clips the tunnel ─────────────── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--border);
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    padding: 3.25rem 2.75rem;
+    background: var(--bg-deep);
+  }
+
+  /* Light-tunnel layer 1 — radial ember glow at the vanishing point.
+     Approximates the bloom of the Hyperspeed engine's converging point. */
+  .hero__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 46% at 50% 46%, rgba(255, 122, 0, 0.42), transparent 60%),
+      radial-gradient(70% 80% at 50% 46%, rgba(255, 77, 0, 0.16), transparent 68%);
+  }
+
+  /* Light-tunnel layer 2 — perspective-converging lava lines toward the
+     vanishing point. A repeating conic gradient fans spokes from center;
+     a radial mask fades them out at the core so they read as receding rails. */
+  .hero__tunnel {
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      repeating-conic-gradient(
+        from 0deg at 50% 46%,
+        transparent 0deg 5deg,
+        rgba(255, 122, 0, 0.28) 5deg 5.5deg,
+        transparent 5.5deg 11deg
+      );
+    -webkit-mask-image: radial-gradient(closest-side at 50% 46%, transparent 6%, #000 34%, transparent 82%);
+            mask-image: radial-gradient(closest-side at 50% 46%, transparent 6%, #000 34%, transparent 82%);
+    opacity: 0.7;
+  }
+
+  /* Content sits above every tunnel layer */
+  .hero__content { position: relative; z-index: 1; max-width: 34rem; }
+
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.9rem; }
+
+  /* Corner tech tag — a WebGL provenance stamp */
+  .hero__corner { position: absolute; top: 1.1rem; right: 1.1rem; z-index: 2; }
+
+  /* Status pill row above the headline */
+  .hero__status { margin-bottom: 1.4rem; }
+
+  .hero__title { margin-top: 0.9rem; }
+  .hero__sub { margin-top: 1.15rem; max-width: 30rem; }
+
+  /* Static-fallback illustration: the same hero, tunnel off — what a
+     prefers-reduced-motion visitor sees behind the real component. */
+  .hero--static .hero__tunnel { opacity: 0.28; }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Sheet header ──────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Glass · 3D</p>
+    <h1 class="forge-display" style="margin-top:0.5rem">Hyperspeed <span class="text-lava">Hero</span></h1>
+    <p class="forge-body" style="max-width:60ch;margin-top:1rem">
+      Full-bleed hero over a WebGL light-tunnel. This card shows the CSS-glass
+      representation of that stage; the real component mounts the ported
+      Hyperspeed engine (three.js + postprocessing) behind the content.
+    </p>
+
+    <hr class="forge-vein" style="margin:2rem 0" />
+
+    <!-- ── PRIMARY: the hero, live tunnel ────────────────────────────── -->
+    <section class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">Default · light-tunnel active</span>
+
+      <div class="hero">
+        <!-- background tunnel slot (pointer-events:none in production) -->
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__tunnel" aria-hidden="true"></div>
+
+        <!-- corner provenance stamp -->
+        <span class="forge-badge forge-badge--muted hero__corner">WebGL · R3F</span>
+
+        <!-- foreground content -->
+        <div class="hero__content">
+          <div class="hero__status">
+            <span class="forge-badge">
+              <span class="forge-badge__dot"></span>
+              Engine online
+            </span>
+          </div>
+
+          <p class="forge-eyebrow">R&amp;D Lab</p>
+
+          <h2 class="forge-display hero__title">
+            Warp <span class="text-lava">forward</span>
+          </h2>
+
+          <p class="forge-body hero__sub">
+            A ported Hyperspeed tunnel rendered in real time — lava rails
+            converging to a molten vanishing point, cast behind glass UI.
+          </p>
+
+          <div class="hero__ctas">
+            <a class="forge-btn forge-btn--primary forge-btn--lg" href="#">Launch demo</a>
+            <a class="forge-btn forge-btn--glass forge-btn--lg" href="#">View source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATE: reduced-motion static fallback ─────────────────────── -->
+    <section class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">prefers-reduced-motion · static fallback</span>
+
+      <div class="hero hero--static">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__tunnel" aria-hidden="true"></div>
+
+        <span class="forge-badge forge-badge--muted hero__corner">WebGL · R3F</span>
+
+        <div class="hero__content">
+          <div class="hero__status">
+            <span class="forge-badge forge-badge--glass">
+              <span class="forge-badge__dot"></span>
+              Motion paused
+            </span>
+          </div>
+
+          <p class="forge-eyebrow">R&amp;D Lab</p>
+
+          <h2 class="forge-display hero__title">
+            Warp <span class="text-lava">forward</span>
+          </h2>
+
+          <p class="forge-body hero__sub">
+            When motion is reduced, the engine renders a single still frame —
+            same tunnel geometry, no animation loop.
+          </p>
+
+          <div class="hero__ctas">
+            <a class="forge-btn forge-btn--primary forge-btn--lg" href="#">Launch demo</a>
+            <a class="forge-btn forge-btn--glass forge-btn--lg" href="#">View source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PARTS: the composable pieces on their own ─────────────────── -->
+    <section class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">Parts · content atoms</span>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center">
+        <span class="forge-badge"><span class="forge-badge__dot"></span>Engine online</span>
+        <span class="forge-badge forge-badge--muted">WebGL · R3F</span>
+        <a class="forge-btn forge-btn--primary" href="#">Launch demo</a>
+        <a class="forge-btn forge-btn--glass" href="#">View source</a>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>@import url("styles.css");</style>
+<style>
+  html, body { margin: 0; }
+  .page { width: 1280px; background:#050306; font-family: var(--font-body); overflow: hidden; }
+  .section { padding: 64px 72px; }
+  .eyebrow2 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--lava-300); }
+
+  /* ── HERO ── */
+  .hero { position: relative; height: 560px; box-sizing: border-box; padding: 64px 72px;
+    background:
+      radial-gradient(90% 60% at 50% -8%, rgba(255,77,0,0.22), transparent 55%),
+      radial-gradient(60% 50% at 86% 112%, rgba(255,122,0,0.12), transparent 60%),
+      #050306;
+    display: grid; grid-template-columns: minmax(0,1fr) 440px; gap: 40px; align-items: center; isolation: isolate; }
+  .hero .tunnel { position:absolute; inset:0; z-index:0; opacity:.5; pointer-events:none;
+    background-image: repeating-linear-gradient(90deg, transparent 0 118px, rgba(255,77,0,0.10) 118px 120px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 40%, #000 100%); mask-image: linear-gradient(180deg, transparent 40%, #000 100%);
+    transform: perspective(600px) rotateX(62deg) scale(1.6); transform-origin: 50% 100%; }
+  .hero .lede { position: relative; z-index: 2; max-width: 32ch; }
+  .hero h1 { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height:.84; letter-spacing: -0.045em; margin: 22px 0 0; color: var(--fg-primary); white-space: nowrap; }
+  .hero h1 em { font-style: normal; display:block; }
+  .hero .sub { margin: 24px 0 28px; font-size: 20px; line-height: 1.5; color: var(--fg-body); }
+  .hero .sub b { color: var(--fg-primary); font-weight: 600; }
+  .cta { display:flex; gap: 14px; }
+  .chipline { display:flex; gap:10px; margin-top:30px; flex-wrap:wrap; }
+  .tech { font-family: var(--font-mono); font-size: 12px; letter-spacing:.12em; color: var(--fg-muted); border:1px solid var(--border-light); border-radius:999px; padding:6px 12px; }
+  .stack { position: relative; z-index: 2; display:grid; gap:16px; }
+  .pc { padding: 22px 24px; }
+  .pc .t { font-family: var(--font-display); font-weight:700; font-size:22px; color:var(--fg-primary); margin:8px 0 4px; }
+  .pc .d { font-size:13.5px; color:var(--fg-body); margin:0; }
+
+  h2.sec { font-family: var(--font-display); font-weight: 800; font-size: 42px; letter-spacing: -0.02em; color: var(--fg-primary); margin: 10px 0 8px; }
+  p.secp { font-size: 16px; color: var(--fg-body); margin: 0 0 32px; max-width: 64ch; }
+  p.secp b { color: var(--fg-primary); font-weight: 600; }
+
+  /* ── CODE BOX (terminal chrome) ── */
+  .codebox { border-radius: 14px; border:1px solid var(--border-light); background:#0B0705; overflow:hidden; box-shadow: var(--shadow-glass); }
+  .codebox .bar { display:flex; align-items:center; gap:8px; padding:13px 16px; background:#130C08; border-bottom:1px solid var(--border); }
+  .codebox .bar i { width:11px; height:11px; border-radius:999px; display:block; }
+  .codebox .bar .title { margin-left:auto; font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; color:var(--fg-muted); }
+  .codebox pre { margin:0; padding:20px 22px; font-family:var(--font-mono); font-size:14px; line-height:1.7; color:var(--fg-body); white-space:pre; }
+  .codegrid { display:grid; grid-template-columns: 1fr 1fr; gap:20px; align-items:start; }
+  .k { color: var(--lava-400); } .s { color: var(--lava-300); } .p { color: var(--fg-muted); } .c { color: var(--fg-dim); }
+  .pr { color: var(--lava-500); font-weight:700; }
+
+  /* ── SHOWCASE ── */
+  .grid3 { display:grid; grid-template-columns: repeat(3,1fr); gap:22px; }
+  .tile { border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--bg-card); padding:22px; }
+  .tile .cap { display:block; margin-bottom:16px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .col { display:grid; gap:12px; }
+  .switch { width:52px; height:28px; border-radius:999px; position:relative; }
+  .switch.on { background:var(--lava-500); box-shadow:var(--glow-lava); } .switch.off { background:#241812; border:1px solid var(--border-light); }
+  .knob { position:absolute; top:3px; width:22px; height:22px; border-radius:999px; }
+  .switch.on .knob { right:3px; background:#FFE9DC; } .switch.off .knob { left:3px; background:#6b5a50; }
+  .swl { display:flex; align-items:center; gap:10px; } .swl span { font-family:var(--font-mono); font-size:12px; color:var(--fg-muted); }
+  .fl { font-size:13px; color:var(--fg-primary); margin-bottom:6px; display:block; }
+
+  /* ── MATERIAL proof ── */
+  .proof { border-radius:var(--radius-xl); padding:28px; background-color:#0a0608;
+    background-image: linear-gradient(45deg,#17100c 25%,transparent 25%),linear-gradient(-45deg,#17100c 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#17100c 75%),linear-gradient(-45deg,transparent 75%,#17100c 75%);
+    background-size:26px 26px; background-position:0 0,0 13px,13px -13px,-13px 0; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .gp { padding:18px; min-height:120px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .gp .n { font-family:var(--font-display); font-weight:700; font-size:17px; color:var(--fg-primary); margin:6px 0 2px; }
+  .gp .d { font-size:12px; color:var(--fg-body); margin:0; }
+
+  /* ── TOKENS ── */
+  .ramp { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:22px; }
+  .chip { border-radius:var(--radius-lg); height:112px; border:1px solid rgba(255,255,255,.06); display:flex; align-items:flex-end; padding:12px; }
+  .chip .m { font-family:var(--font-mono); font-size:11px; line-height:1.3; color:rgba(0,0,0,.6); font-weight:700; }
+  .bands { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .band { border-radius:var(--radius-lg); border:1px solid var(--border); padding:16px 18px; display:flex; align-items:center; gap:14px; }
+  .band .dot { width:30px; height:30px; border-radius:999px; flex:none; box-shadow:0 0 0 1px rgba(255,255,255,.06) inset; }
+  .band .mono { font-family:var(--font-mono); font-size:13px; color:var(--fg-body); } .band .mono b { color:var(--fg-primary); }
+
+  /* ── CATALOG ── */
+  .catcols { display:grid; grid-template-columns:1fr 1fr; gap:34px; }
+  .catgroup { margin-bottom:22px; }
+  .catgroup .h { font-family:var(--font-mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--lava-300); margin-bottom:12px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .tag { font-family:var(--font-mono); font-size:12.5px; color:var(--fg-body); background:#140D09; border:1px solid var(--border); border-radius:7px; padding:5px 10px; }
+
+  /* ── FOOTER ── */
+  .footer { padding:38px 72px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; background:#080506; }
+  .footer .l { font-family:var(--font-display); font-weight:800; font-size:20px; color:var(--fg-primary); }
+  .footer .l em { font-style:normal; }
+  .footer .r { font-family:var(--font-mono); font-size:13px; color:var(--fg-muted); }
+  .divide { height:1px; border:0; background:linear-gradient(90deg,transparent,var(--lava-500) 20%,var(--lava-300) 50%,var(--lava-500) 80%,transparent); box-shadow:0 0 8px rgba(255,77,0,.4); margin:0; }
+</style>
+</head>
+<body class="forge-root">
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="tunnel"></div>
+    <div class="lede">
+      <span class="forge-badge"><span class="forge-badge__dot"></span> ROSS CSS · SHADCN SET</span>
+      <h1>Forge<em class="text-lava">Glass</em></h1>
+      <p class="sub">A lava-on-obsidian component registry where the accent is a <b>material</b>, not just a color.</p>
+      <div class="cta">
+        <button class="forge-btn forge-btn--primary forge-btn--lg">npx shadcn add</button>
+        <button class="forge-btn forge-btn--glass forge-btn--lg">59 components</button>
+      </div>
+      <div class="chipline">
+        <span class="tech">shadcn/ui</span><span class="tech">Base UI</span><span class="tech">Tailwind v4</span><span class="tech">Next.js 16</span><span class="tech">R3F glass</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="forge-glass forge-glass--hot forge-glass--fringe pc"><span class="forge-eyebrow">2D · CSS glass</span><div class="t">Cast the molten build</div><p class="d">Refraction edge · inner ember · fringe.</p></div>
+      <div class="forge-glass forge-glass--frost pc" style="margin-left:40px"><span class="forge-eyebrow forge-eyebrow--muted">3D · R3F refraction</span><div class="t">Same substance, real light</div><p class="d">The flat Badge is the WebGL Glass Card.</p></div>
+    </div>
+  </div>
+
+  <hr class="divide" />
+
+  <!-- INSTALL -->
+  <div class="section">
+    <span class="eyebrow2">Quick start</span>
+    <h2 class="sec">Install</h2>
+    <p class="secp">Register the namespace in <b>components.json</b>, then pull any component with the shadcn CLI — it lands in <b>components/ui/</b> and inherits the Forge Glass tokens.</p>
+    <div class="codegrid">
+      <div class="codebox">
+        <div class="bar"><i style="background:#FF4D00"></i><i style="background:#FF7A00"></i><i style="background:#3A2A20"></i><span class="title">components.json</span></div>
+<pre><span class="p">{</span>
+  <span class="k">"registries"</span><span class="p">: {</span>
+    <span class="k">"@ross-sec"</span><span class="p">:</span> <span class="s">"https://raw.githubusercontent.com/</span>
+      <span class="s">ross-sec/ross-shadcn/main/public/r/{name}.json"</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+      </div>
+      <div class="codebox">
+        <div class="bar"><i style="background:#FF4D00"></i><i style="background:#FF7A00"></i><i style="background:#3A2A20"></i><span class="title">terminal — zsh</span></div>
+<pre><span class="c"># add one component</span>
+<span class="pr">$</span> <span class="k">npx</span> shadcn@latest add <span class="s">@ross-sec/button</span>
+
+<span class="c"># or a whole set</span>
+<span class="pr">$</span> <span class="k">npx</span> shadcn@latest add <span class="s">@ross-sec/card</span> <span class="s">\</span>
+      <span class="s">@ross-sec/dialog</span> <span class="s">@ross-sec/sidebar</span>
+
+<span class="c">✓ installed · themed to Forge Glass</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divide" />
+
+  <!-- SHOWCASE -->
+  <div class="section">
+    <span class="eyebrow2">One material · every component</span>
+    <h2 class="sec">The design, not a description of it</h2>
+    <p class="secp">Buttons, badges, inputs, tabs, switches, glass surfaces — all cast from the same tokens.</p>
+    <div class="grid3">
+      <div class="tile"><span class="forge-eyebrow forge-eyebrow--muted cap">Buttons</span><div class="col"><div class="row"><button class="forge-btn forge-btn--primary">Primary</button><button class="forge-btn forge-btn--glass">Glass</button></div><div class="row"><button class="forge-btn forge-btn--outline">Outline</button><button class="forge-btn forge-btn--ghost">Ghost</button></div></div></div>
+      <div class="tile"><span class="forge-eyebrow forge-eyebrow--muted cap">Badges</span><div class="row"><span class="forge-badge"><span class="forge-badge__dot"></span> Live</span><span class="forge-badge forge-badge--solid">v0.1.0</span><span class="forge-badge forge-badge--glass">Glass</span><span class="forge-badge forge-badge--muted">Draft</span></div></div>
+      <div class="tile"><span class="forge-eyebrow forge-eyebrow--muted cap">Switch</span><div class="col"><div class="swl"><span class="switch on"><span class="knob"></span></span><span>ON</span></div><div class="swl"><span class="switch off"><span class="knob"></span></span><span>OFF</span></div></div></div>
+      <div class="tile"><span class="forge-eyebrow forge-eyebrow--muted cap">Input</span><label class="fl">Project name</label><input class="forge-input" value="obsidian-forge" /></div>
+      <div class="tile"><span class="forge-eyebrow forge-eyebrow--muted cap">Tabs</span><div class="forge-tabs"><button class="forge-tab" aria-selected="true">Overview</button><button class="forge-tab">Tokens</button><button class="forge-tab">Docs</button></div></div>
+      <div class="forge-card--glass tile" style="border:1px solid var(--glass-edge)"><span class="forge-eyebrow cap">Glass card</span><div style="font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--fg-primary);margin-bottom:4px">Refractive surface</div><p style="font-size:13.5px;color:var(--fg-body);margin:0 0 14px">Translucent obsidian, lit from below.</p><button class="forge-btn forge-btn--glass forge-btn--sm">Open</button></div>
+    </div>
+  </div>
+
+  <hr class="divide" />
+
+  <!-- MATERIAL -->
+  <div class="section">
+    <span class="eyebrow2">The signature material</span>
+    <h2 class="sec">Cast volcanic glass</h2>
+    <p class="secp">One recipe — translucent obsidian under a <b>refraction sheen</b>, lit from below by an <b>inner ember glow</b>, edged with a <b>chromatic fringe</b>. Temperature and density are modifiers.</p>
+    <div class="proof">
+      <div class="grid4">
+        <div class="forge-glass gp"><span class="forge-eyebrow">base</span><div class="n">forge-glass</div><p class="d">The substance.</p></div>
+        <div class="forge-glass forge-glass--hot gp"><span class="forge-eyebrow">molten</span><div class="n">--hot</div><p class="d">Near the fire.</p></div>
+        <div class="forge-glass forge-glass--frost gp"><span class="forge-eyebrow forge-eyebrow--muted">cooled</span><div class="n">--frost</div><p class="d">Quenched.</p></div>
+        <div class="forge-glass forge-glass--fringe forge-glass--hot gp"><span class="forge-eyebrow">refraction</span><div class="n">--fringe</div><p class="d">Light splits.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divide" />
+
+  <!-- TOKENS -->
+  <div class="section">
+    <span class="eyebrow2">Design tokens</span>
+    <h2 class="sec">Lava on obsidian</h2>
+    <div class="ramp">
+      <div class="chip" style="background:#FF4D00;box-shadow:var(--glow-lava-strong)"><span class="m">lava-500<br>#FF4D00</span></div>
+      <div class="chip" style="background:#FF7A00"><span class="m">lava-400<br>#FF7A00</span></div>
+      <div class="chip" style="background:#FFA040"><span class="m">lava-300<br>#FFA040</span></div>
+      <div class="chip" style="background:#FFC080"><span class="m">lava-200<br>#FFC080</span></div>
+      <div class="chip" style="background:#FFDCC0"><span class="m">lava-100<br>#FFDCC0</span></div>
+      <div class="chip" style="background:#EDE4DE"><span class="m" style="color:#160E0A">fg-primary<br>#EDE4DE</span></div>
+    </div>
+    <div class="bands">
+      <div class="band" style="background:#050306"><span class="dot" style="background:#050306;border:1px solid #281C14"></span><span class="mono"><b>--bg-deep</b> · #050306 — deepest ground</span></div>
+      <div class="band" style="background:#0C0806"><span class="dot" style="background:#0C0806;border:1px solid #281C14"></span><span class="mono"><b>--bg-surface</b> · #0C0806 — raised section</span></div>
+      <div class="band" style="background:#160E0A"><span class="dot" style="background:#160E0A;border:1px solid #3A2A20"></span><span class="mono"><b>--bg-card</b> · #160E0A — card fill</span></div>
+      <div class="band" style="background:#0C0806"><span class="dot" style="background:#B8A89E"></span><span class="mono"><b>--fg-body</b> · #B8A89E — body copy</span></div>
+    </div>
+  </div>
+
+  <hr class="divide" />
+
+  <!-- CATALOG -->
+  <div class="section">
+    <span class="eyebrow2">59 components + 1 hook</span>
+    <h2 class="sec">The catalog</h2>
+    <div class="catcols">
+      <div>
+        <div class="catgroup"><div class="h">Actions &amp; inputs</div><div class="tags"><span class="tag">button</span><span class="tag">button-group</span><span class="tag">toggle</span><span class="tag">toggle-group</span><span class="tag">input</span><span class="tag">input-group</span><span class="tag">input-otp</span><span class="tag">textarea</span><span class="tag">native-select</span><span class="tag">select</span><span class="tag">combobox</span><span class="tag">checkbox</span><span class="tag">radio-group</span><span class="tag">switch</span><span class="tag">slider</span><span class="tag">label</span><span class="tag">field</span><span class="tag">calendar</span></div></div>
+        <div class="catgroup"><div class="h">Navigation</div><div class="tags"><span class="tag">navigation-menu</span><span class="tag">breadcrumb</span><span class="tag">menubar</span><span class="tag">pagination</span><span class="tag">tabs</span><span class="tag">sidebar</span></div></div>
+        <div class="catgroup"><div class="h">Overlays &amp; menus</div><div class="tags"><span class="tag">dialog</span><span class="tag">alert-dialog</span><span class="tag">sheet</span><span class="tag">drawer</span><span class="tag">popover</span><span class="tag">hover-card</span><span class="tag">tooltip</span><span class="tag">dropdown-menu</span><span class="tag">context-menu</span><span class="tag">command</span></div></div>
+      </div>
+      <div>
+        <div class="catgroup"><div class="h">Data display</div><div class="tags"><span class="tag">card</span><span class="tag">table</span><span class="tag">avatar</span><span class="tag">badge</span><span class="tag">chart</span><span class="tag">accordion</span><span class="tag">collapsible</span><span class="tag">carousel</span><span class="tag">aspect-ratio</span><span class="tag">item</span><span class="tag">kbd</span><span class="tag">marker</span><span class="tag">separator</span><span class="tag">scroll-area</span><span class="tag">resizable</span></div></div>
+        <div class="catgroup"><div class="h">Feedback &amp; status</div><div class="tags"><span class="tag">alert</span><span class="tag">sonner</span><span class="tag">progress</span><span class="tag">spinner</span><span class="tag">skeleton</span><span class="tag">empty</span></div></div>
+        <div class="catgroup"><div class="h">Chat / AI surfaces</div><div class="tags"><span class="tag">bubble</span><span class="tag">message</span><span class="tag">message-scroller</span><span class="tag">attachment</span></div></div>
+        <div class="catgroup"><div class="h">Utilities &amp; hooks</div><div class="tags"><span class="tag">direction</span><span class="tag">use-mobile</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="l">Forge<em class="text-lava">Glass</em></div>
+    <div class="r">Apache-2.0 · ross-sec/ross-shadcn · cast the molten build</div>
+  </div>
+
+</div>
+</body>
+</html>

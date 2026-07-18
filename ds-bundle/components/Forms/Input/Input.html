@@ -1,0 +1,108 @@
+<!-- @dsCard group="Forms" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forge Glass — Input</title>
+<!-- The contract: every token + forge-* class this card uses resolves through here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. The component *look* (fill, blur, edge, focus ring) comes
+     entirely from forge-input / forge-label in ../../../styles.css. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 58ch; margin: 1rem 0 2.25rem; }
+  /* Spec row: mono caption left, live field right. Fields stretch to the column. */
+  .spec { display: grid; grid-template-columns: 190px 1fr; gap: 1rem 1.5rem; align-items: start; }
+  .spec + .spec { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .field { display: block; }
+  .cap { margin: 0; padding-top: 0.35rem; }
+  /* Stacked form sample — vertical rhythm between label/field groups. */
+  .form { display: grid; gap: 1.1rem; max-width: 420px; }
+  .actions { display: flex; gap: 0.75rem; margin-top: 0.4rem; }
+  @media (max-width: 640px) { .spec { grid-template-columns: 1fr; gap: 0.4rem; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Forms</p>
+    <h1 class="forge-display"><span class="text-lava">Input</span></h1>
+    <p class="forge-body lede">
+      A single-line text field cast in the glass material — translucent obsidian fill, refraction
+      edge, and a lava focus ring. Pair <code class="forge-mono">forge-input</code> with a
+      <code class="forge-mono">forge-label</code>. The look is entirely the contract's; markup only
+      supplies structure.
+    </p>
+
+    <hr class="forge-vein" style="margin:0 0 2rem" />
+
+    <!-- ── Base ─────────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-bottom:1.25rem">Label + input</p>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">forge-label + forge-input</p>
+      <div class="field">
+        <label class="forge-label" for="f-name">Project name</label>
+        <input class="forge-input" id="f-name" type="text" value="obsidian-forge" />
+      </div>
+    </div>
+
+    <!-- ── Placeholder ──────────────────────────────────────────────────── -->
+    <div class="spec">
+      <p class="forge-eyebrow cap">[placeholder]</p>
+      <div class="field">
+        <label class="forge-label" for="f-email">Email</label>
+        <!-- Empty value so ::placeholder (--fg-muted) shows. -->
+        <input class="forge-input" id="f-email" type="email" placeholder="you@ross.dev" />
+      </div>
+    </div>
+
+    <!-- ── Focus ────────────────────────────────────────────────────────── -->
+    <div class="spec">
+      <p class="forge-eyebrow cap">:focus (ring)</p>
+      <div class="field">
+        <label class="forge-label" for="f-focus">API key</label>
+        <!-- Static card: replicate the contract's :focus rule inline so the ring renders
+             without JS — border-color:var(--lava-500) + the same 3px ember halo. -->
+        <input class="forge-input" id="f-focus" type="text" value="sk_live_9f3a…"
+               style="border-color: var(--lava-500); box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.15);" />
+      </div>
+    </div>
+
+    <!-- ── Disabled ─────────────────────────────────────────────────────── -->
+    <div class="spec">
+      <p class="forge-eyebrow cap">[disabled]</p>
+      <div class="field">
+        <label class="forge-label" for="f-region" style="color: var(--fg-muted)">Region</label>
+        <!-- Native disabled: dim the value + block the pointer via inline layout state. -->
+        <input class="forge-input" id="f-region" type="text" value="eu-central-1" disabled
+               style="opacity: 0.5; cursor: not-allowed;" />
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.25rem 0" />
+
+    <!-- ── Stacked form sample ──────────────────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-bottom:1.25rem">Stacked form</p>
+
+    <form class="form" onsubmit="return false">
+      <div class="field">
+        <label class="forge-label" for="s-workspace">Workspace</label>
+        <input class="forge-input" id="s-workspace" type="text" value="ross-labs" />
+      </div>
+      <div class="field">
+        <label class="forge-label" for="s-email">Work email</label>
+        <input class="forge-input" id="s-email" type="email" placeholder="name@company.com" />
+      </div>
+      <div class="field">
+        <label class="forge-label" for="s-token">Deploy token</label>
+        <input class="forge-input" id="s-token" type="password" placeholder="Paste token" />
+      </div>
+      <div class="actions">
+        <button class="forge-btn forge-btn--primary" type="submit">Create workspace</button>
+        <button class="forge-btn forge-btn--ghost" type="button">Cancel</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

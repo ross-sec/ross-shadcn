@@ -1,0 +1,69 @@
+<!-- @dsCard group="Navigation" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tabs — Forge Glass</title>
+<!-- The contract: every token + forge-* class this card uses is defined here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. All component *look* comes from forge-* classes / tokens. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 58ch; margin: 1rem 0 0; }
+  .spec { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+  .spec > .forge-eyebrow { margin: 0; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <!-- Header -->
+    <p class="forge-eyebrow">Navigation · 2D</p>
+    <h1 class="forge-display">Tabs</h1>
+    <p class="forge-body lede">
+      A segmented control: <strong style="color:var(--fg-primary)">pill-in-track</strong>. Buttons ride a
+      recessed obsidian track; the selected tab lights an ember pill via
+      <code class="forge-mono">aria-selected="true"</code>. No JS required for the look.
+    </p>
+
+    <hr class="forge-vein" style="margin:2.5rem 0" />
+
+    <!-- Default: 3 tabs, first selected -->
+    <div class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted">Default · first tab active</p>
+      <div class="row">
+        <div class="forge-tabs" role="tablist" aria-label="View">
+          <button class="forge-tab" role="tab" aria-selected="true">Overview</button>
+          <button class="forge-tab" role="tab" aria-selected="false">Activity</button>
+          <button class="forge-tab" role="tab" aria-selected="false">Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle selected -->
+    <div class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted">Selected · middle tab</p>
+      <div class="row">
+        <div class="forge-tabs" role="tablist" aria-label="Section">
+          <button class="forge-tab" role="tab" aria-selected="false">Overview</button>
+          <button class="forge-tab" role="tab" aria-selected="true">Activity</button>
+          <button class="forge-tab" role="tab" aria-selected="false">Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- --active modifier equivalence -->
+    <div class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted">Modifier · forge-tab--active (same pill, no ARIA state)</p>
+      <div class="row">
+        <div class="forge-tabs" role="tablist" aria-label="Mode">
+          <button class="forge-tab" role="tab">Overview</button>
+          <button class="forge-tab" role="tab">Activity</button>
+          <button class="forge-tab forge-tab--active" role="tab">Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

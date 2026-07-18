@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>@import url("../styles.css");</style>
+<style>
+  html, body { margin: 0; }
+  .banner { width: 1280px; background:
+      radial-gradient(80% 50% at 50% -10%, rgba(255,77,0,0.08), transparent 55%), #050306;
+    font-family: var(--font-body); padding: 56px 64px 64px; box-sizing: border-box; }
+  .head { margin-bottom: 36px; }
+  .head h2 { font-family: var(--font-display); font-weight: 800; font-size: 40px; letter-spacing: -0.02em; color: var(--fg-primary); margin: 10px 0 0; }
+  .ramp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 28px; }
+  .chip { border-radius: var(--radius-lg); height: 128px; border: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 14px; }
+  .chip .meta { font-family: var(--font-mono); font-size: 12px; line-height: 1.35; }
+  .chip .name { color: rgba(0,0,0,0.62); font-weight: 700; }
+  .chip .hex { color: rgba(0,0,0,0.5); }
+  .chip.dark .name { color: var(--fg-body); }
+  .chip.dark .hex { color: var(--fg-muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .band { border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 18px 20px; display:flex; align-items:center; gap: 16px; }
+  .dot { width: 34px; height: 34px; border-radius: 999px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,0.06) inset; }
+  .band .mono { font-family: var(--font-mono); font-size: 13px; color: var(--fg-body); }
+  .band .mono b { color: var(--fg-primary); }
+</style>
+</head>
+<body class="forge-root">
+  <div class="banner">
+    <div class="head">
+      <span class="forge-eyebrow">Design tokens</span>
+      <h2>Lava on obsidian</h2>
+    </div>
+
+    <div class="ramp">
+      <div class="chip" style="background:#FF4D00;box-shadow:var(--glow-lava-strong)"><span class="meta"><span class="name">lava-500</span><br><span class="hex">#FF4D00</span></span></div>
+      <div class="chip" style="background:#FF7A00"><span class="meta"><span class="name">lava-400</span><br><span class="hex">#FF7A00</span></span></div>
+      <div class="chip" style="background:#FFA040"><span class="meta"><span class="name">lava-300</span><br><span class="hex">#FFA040</span></span></div>
+      <div class="chip" style="background:#FFC080"><span class="meta"><span class="name">lava-200</span><br><span class="hex">#FFC080</span></span></div>
+      <div class="chip" style="background:#FFDCC0"><span class="meta"><span class="name">lava-100</span><br><span class="hex">#FFDCC0</span></span></div>
+      <div class="chip dark" style="background:#EDE4DE"><span class="meta"><span class="name" style="color:#160E0A">fg-primary</span><br><span class="hex" style="color:#4a3d36">#EDE4DE</span></span></div>
+    </div>
+
+    <div class="cols">
+      <div class="band" style="background:#050306"><span class="dot" style="background:#050306;border:1px solid #281C14"></span><span class="mono"><b>--bg-deep</b> · #050306 — deepest ground</span></div>
+      <div class="band" style="background:#0C0806"><span class="dot" style="background:#0C0806;border:1px solid #281C14"></span><span class="mono"><b>--bg-surface</b> · #0C0806 — raised section</span></div>
+      <div class="band" style="background:#160E0A"><span class="dot" style="background:#160E0A;border:1px solid #3A2A20"></span><span class="mono"><b>--bg-card</b> · #160E0A — card fill</span></div>
+      <div class="band" style="background:#0C0806"><span class="dot" style="background:#B8A89E"></span><span class="mono"><b>--fg-body</b> · #B8A89E — body copy</span></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>@import url("../styles.css");</style>
+<style>
+  html, body { margin: 0; }
+  .banner { width: 1280px; background:
+      radial-gradient(80% 50% at 50% -10%, rgba(255,77,0,0.08), transparent 55%), #050306;
+    font-family: var(--font-body); padding: 56px 64px 60px; box-sizing: border-box; }
+  .head { margin-bottom: 40px; }
+  .head h2 { font-family: var(--font-display); font-weight: 800; font-size: 44px; letter-spacing: -0.02em; color: var(--fg-primary); margin: 10px 0 8px; }
+  .head p { font-size: 16px; color: var(--fg-body); margin: 0; max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .tile { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); padding: 22px; }
+  .tile .cap { display:block; margin-bottom: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .col { display: grid; gap: 12px; }
+  .toggle { display:flex; align-items:center; gap:10px; }
+  .switch { width: 52px; height: 28px; border-radius: 999px; position: relative; }
+  .switch.on { background: var(--lava-500); box-shadow: var(--glow-lava); }
+  .switch.off { background: #241812; border: 1px solid var(--border-light); }
+  .knob { position:absolute; top:3px; width: 22px; height: 22px; border-radius: 999px; background: #fff; }
+  .switch.on .knob { right: 3px; background: #FFE9DC; }
+  .switch.off .knob { left: 3px; background: #6b5a50; }
+  .swlabel { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); }
+  .fieldlabel { font-family: var(--font-body); font-size: 13px; color: var(--fg-primary); margin-bottom: 6px; display:block; }
+</style>
+</head>
+<body class="forge-root">
+  <div class="banner">
+    <div class="head">
+      <span class="forge-eyebrow">One material · every component</span>
+      <h2>The design, not a description of it</h2>
+      <p>Buttons, badges, inputs, tabs, switches, glass surfaces — all cast from the same lava-on-obsidian tokens.</p>
+    </div>
+    <div class="grid">
+
+      <div class="tile">
+        <span class="forge-eyebrow forge-eyebrow--muted cap">Buttons</span>
+        <div class="col">
+          <div class="row">
+            <button class="forge-btn forge-btn--primary">Primary</button>
+            <button class="forge-btn forge-btn--glass">Glass</button>
+          </div>
+          <div class="row">
+            <button class="forge-btn forge-btn--outline">Outline</button>
+            <button class="forge-btn forge-btn--ghost">Ghost</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile">
+        <span class="forge-eyebrow forge-eyebrow--muted cap">Badges</span>
+        <div class="row">
+          <span class="forge-badge"><span class="forge-badge__dot"></span> Live</span>
+          <span class="forge-badge forge-badge--solid">v0.1.0</span>
+          <span class="forge-badge forge-badge--glass">Glass</span>
+          <span class="forge-badge forge-badge--muted">Draft</span>
+        </div>
+      </div>
+
+      <div class="tile">
+        <span class="forge-eyebrow forge-eyebrow--muted cap">Switch</span>
+        <div class="col">
+          <div class="toggle"><span class="switch on"><span class="knob"></span></span><span class="swlabel">ON</span></div>
+          <div class="toggle"><span class="switch off"><span class="knob"></span></span><span class="swlabel">OFF</span></div>
+        </div>
+      </div>
+
+      <div class="tile">
+        <span class="forge-eyebrow forge-eyebrow--muted cap">Input</span>
+        <label class="fieldlabel">Project name</label>
+        <input class="forge-input" value="obsidian-forge" />
+      </div>
+
+      <div class="tile">
+        <span class="forge-eyebrow forge-eyebrow--muted cap">Tabs</span>
+        <div class="forge-tabs">
+          <button class="forge-tab" aria-selected="true">Overview</button>
+          <button class="forge-tab">Tokens</button>
+          <button class="forge-tab">Docs</button>
+        </div>
+      </div>
+
+      <div class="forge-card--glass tile" style="border:1px solid var(--glass-edge)">
+        <span class="forge-eyebrow cap">Glass card</span>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--fg-primary);margin-bottom:4px">Refractive surface</div>
+        <p style="font-size:13.5px;color:var(--fg-body);margin:0 0 14px">Translucent obsidian, lit from below.</p>
+        <button class="forge-btn forge-btn--glass forge-btn--sm">Open</button>
+      </div>
+
+    </div>
+    <hr class="forge-vein" style="margin:36px 0 0" />
+  </div>
+</body>
+</html>

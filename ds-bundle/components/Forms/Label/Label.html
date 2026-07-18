@@ -1,0 +1,86 @@
+<!-- @dsCard group="Forms" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Label — Forge Glass / Forms</title>
+<!-- The ONE styling contract. All look comes from tokens + forge-* classes here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/flex/spacing). No colors, no borders — those are the contract's job. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem; }
+  .lede { max-width: 60ch; margin: 0.75rem 0 2.25rem; }
+
+  /* A labeled spec cell: mono eyebrow caption above each demo */
+  .spec { margin-top: 1.75rem; }
+  .spec > .cap { margin-bottom: 0.75rem; }
+
+  /* The canonical form-field idiom: label stacked above its input */
+  .field { display: flex; flex-direction: column; max-width: 22rem; }
+
+  /* Two fields side by side to show the required vs optional pairing */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Forms</p>
+    <h1 class="forge-display"><span class="text-lava">Label</span></h1>
+    <p class="forge-body lede">
+      The caption that names a form field. <code class="forge-mono">forge-label</code> sits directly
+      above its control, binds to it with <code class="forge-mono">for</code>, and can carry a lava
+      required-asterisk. It is the connective tissue of every form in the system.
+    </p>
+
+    <hr class="forge-vein" style="margin:2rem 0" />
+
+    <!-- ── 1 · Default: label above input ─────────────────────────────── -->
+    <section class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted cap">Default · label paired above input</p>
+      <div class="field">
+        <label class="forge-label" for="email">Email address</label>
+        <input class="forge-input" id="email" type="email" placeholder="you@forge.dev" />
+      </div>
+    </section>
+
+    <!-- ── 2 · Required: lava asterisk appended ───────────────────────── -->
+    <section class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted cap">Required · lava asterisk</p>
+      <div class="field">
+        <!-- The asterisk is a text-lava span so it inherits the gradient accent. aria-hidden: "required" is conveyed by the input's own required attribute. -->
+        <label class="forge-label" for="api-key">API key <span class="text-lava" aria-hidden="true">*</span></label>
+        <input class="forge-input" id="api-key" type="text" placeholder="sk_live_…" required />
+      </div>
+    </section>
+
+    <!-- ── 3 · The idiom side by side: optional vs required ───────────── -->
+    <section class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted cap">The idiom · optional and required, together</p>
+      <div class="row">
+        <div class="field" style="max-width:none">
+          <label class="forge-label" for="company">Company</label>
+          <input class="forge-input" id="company" type="text" placeholder="Optional" />
+        </div>
+        <div class="field" style="max-width:none">
+          <label class="forge-label" for="workspace">Workspace <span class="text-lava" aria-hidden="true">*</span></label>
+          <input class="forge-input" id="workspace" type="text" placeholder="required" required />
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4 · Paired with textarea (same label, taller control) ──────── -->
+    <section class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted cap">Over a textarea</p>
+      <div class="field" style="max-width:none">
+        <label class="forge-label" for="notes">Deployment notes</label>
+        <textarea class="forge-textarea" id="notes" placeholder="What changed in this release…"></textarea>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

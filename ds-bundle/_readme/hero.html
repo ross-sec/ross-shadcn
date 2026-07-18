@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>@import url("../styles.css");</style>
+<style>
+  html, body { margin: 0; }
+  .banner {
+    position: relative;
+    width: 1280px;
+    height: 660px;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 60% at 50% -8%, rgba(255,77,0,0.22), transparent 55%),
+      radial-gradient(60% 50% at 84% 108%, rgba(255,122,0,0.12), transparent 60%),
+      #050306;
+    font-family: var(--font-body);
+    isolation: isolate;
+  }
+  /* perspective "hyperspeed" floor lines */
+  .tunnel { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 118px, rgba(255,77,0,0.10) 118px 120px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 40%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 40%, #000 100%);
+    transform: perspective(600px) rotateX(62deg) scale(1.6); transform-origin: 50% 100%;
+  }
+  .grain { position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(circle at 50% 120%, rgba(255,77,0,0.10), transparent 55%); }
+  .content { position: relative; z-index: 2; padding: 68px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 40px; height: 100%; box-sizing: border-box; align-items: center; }
+  .lede { max-width: 32ch; }
+  .kicker { display:inline-flex; align-items:center; gap:.6rem; margin-bottom: 26px; }
+  h1.big { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height: 0.84; letter-spacing: -0.045em; margin: 0; color: var(--fg-primary); white-space: nowrap; }
+  h1.big em { font-style: normal; display:block; }
+  .sub { margin: 26px 0 30px; font-size: 20px; line-height: 1.5; color: var(--fg-body); }
+  .sub b { color: var(--fg-primary); font-weight: 600; }
+  .cta { display: flex; gap: 14px; }
+  .stack { display: grid; gap: 16px; }
+  .float { transform: rotate(-3deg); }
+  .float2 { transform: rotate(2deg); margin-left: 40px; }
+  .chipline { display:flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
+  .tech { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; color: var(--fg-muted); border:1px solid var(--border-light); border-radius: 999px; padding: 6px 12px; }
+  .previewcard { padding: 22px 24px; }
+  .previewcard .t { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--fg-primary); margin: 8px 0 4px; }
+  .previewcard .d { font-size: 13.5px; color: var(--fg-body); margin: 0; }
+</style>
+</head>
+<body class="forge-root">
+  <div class="banner">
+    <div class="tunnel"></div>
+    <div class="grain"></div>
+    <div class="content">
+      <div class="lede">
+        <div class="kicker">
+          <span class="forge-badge"><span class="forge-badge__dot"></span> ROSS CSS · SHADCN SET</span>
+        </div>
+        <h1 class="big">Forge<em class="text-lava">Glass</em></h1>
+        <p class="sub">A lava-on-obsidian component registry where the accent is a <b>material</b>, not just a color.</p>
+        <div class="cta">
+          <button class="forge-btn forge-btn--primary forge-btn--lg">npx shadcn add</button>
+          <button class="forge-btn forge-btn--glass forge-btn--lg">Browse 59 components</button>
+        </div>
+        <div class="chipline">
+          <span class="tech">shadcn/ui</span>
+          <span class="tech">Base UI</span>
+          <span class="tech">Tailwind v4</span>
+          <span class="tech">Next.js 16</span>
+          <span class="tech">R3F glass</span>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="forge-glass forge-glass--hot forge-glass--fringe previewcard float">
+          <span class="forge-eyebrow">2D · CSS glass</span>
+          <div class="t">Cast the molten build</div>
+          <p class="d">Refraction edge · inner ember · chromatic fringe.</p>
+        </div>
+        <div class="forge-glass forge-glass--frost previewcard float2">
+          <span class="forge-eyebrow forge-eyebrow--muted">3D · R3F refraction</span>
+          <div class="t">Same substance, real light</div>
+          <p class="d">The flat Badge is the WebGL Glass Card.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

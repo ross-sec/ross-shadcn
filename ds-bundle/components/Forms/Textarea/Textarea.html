@@ -1,0 +1,98 @@
+<!-- @dsCard group="Forms" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Textarea — Forge Glass</title>
+<!-- The single styling contract. Everything below styles itself from this file. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/gap/spacing). Component LOOK comes from forge-* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 60ch; margin: 1rem 0 2.5rem; }
+  .field { margin-top: 1.5rem; }               /* one label+control unit */
+  .spec { display: grid; gap: 0.5rem; margin-top: 0.6rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Forms</p>
+    <h1 class="forge-display">Text<span class="text-lava">area</span></h1>
+    <p class="forge-body lede">
+      Multi-line text control cast in the same glass material as the rest of the set:
+      translucent obsidian fill, refraction edge, and a hot lava focus ring. Pair every
+      <code class="forge-mono">forge-textarea</code> with a <code class="forge-mono">forge-label</code>.
+    </p>
+
+    <hr class="forge-vein" style="margin:2rem 0" />
+
+    <!-- ── Default: label + placeholder ──────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted">Default — label + placeholder</p>
+    <div class="field">
+      <label class="forge-label" for="ta-default">Release notes</label>
+      <textarea
+        id="ta-default"
+        class="forge-textarea"
+        rows="4"
+        placeholder="Describe what changed in this build…"></textarea>
+    </div>
+
+    <!-- ── Filled: real value ────────────────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-top:2rem">Filled — with value</p>
+    <div class="field">
+      <label class="forge-label" for="ta-filled">Commit message</label>
+      <textarea
+        id="ta-filled"
+        class="forge-textarea"
+        rows="4">Cast the Textarea in forge glass; lava focus ring on :focus.</textarea>
+    </div>
+
+    <!-- ── Focus + Disabled, side by side ────────────────────────────── -->
+    <div class="row" style="margin-top:2rem">
+      <div>
+        <!-- Focus state simulated inline (no JS): mirror the :focus rule from the
+             contract — lava border + 3px ember ring — so it reads without keyboard. -->
+        <p class="forge-eyebrow forge-eyebrow--muted">Focus — lava ring</p>
+        <div class="field">
+          <label class="forge-label" for="ta-focus">Active field</label>
+          <textarea
+            id="ta-focus"
+            class="forge-textarea"
+            rows="4"
+            placeholder="Focused — border-active + 3px ember ring"
+            style="border-color: var(--lava-500); box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.15);"></textarea>
+        </div>
+      </div>
+      <div>
+        <p class="forge-eyebrow forge-eyebrow--muted">Disabled</p>
+        <div class="field">
+          <label class="forge-label" for="ta-disabled">Locked field</label>
+          <textarea
+            id="ta-disabled"
+            class="forge-textarea"
+            rows="4"
+            placeholder="Not editable right now…"
+            disabled
+            style="opacity: 0.45; cursor: not-allowed;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.5rem 0" />
+
+    <p class="forge-eyebrow forge-eyebrow--muted">Usage</p>
+    <p class="forge-small" style="margin-top:.5rem; max-width:60ch">
+      Real focus uses the contract's <code class="forge-mono">:focus</code> rule automatically —
+      click any field above. The inline ring on the Focus example only simulates that state for a
+      no-JS preview. <code class="forge-mono">resize: vertical</code> and a
+      <code class="forge-mono">min-height</code> ship in the base class.
+    </p>
+
+  </div>
+</body>
+</html>

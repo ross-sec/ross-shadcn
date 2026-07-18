@@ -1,0 +1,132 @@
+<!-- @dsCard group="Forms" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Select — Forge Glass</title>
+<!-- The one styling contract. Every class below is defined here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. Component *look* comes entirely from forge-* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 60ch; margin: 1rem 0 2.5rem; }
+  /* Each spec row: mono caption over the specimen. */
+  .row { margin-top: 2rem; }
+  .row > .forge-eyebrow { display: block; margin-bottom: 0.75rem; }
+  /* The open-menu specimen stacks the trigger directly above the popover. */
+  .combo { display: grid; gap: 0.5rem; max-width: 20rem; }
+  /* Options list inside the sheet — pure layout, no visual styling of its own. */
+  .menu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  .menu-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.55rem 0.7rem; border-radius: var(--radius-sm);
+    font-family: var(--font-body); font-size: var(--text-sm); color: var(--fg-body);
+    cursor: pointer;
+  }
+  .menu-item:hover { color: var(--fg-primary); }
+  /* Highlighted (active) option borrows the tab-active ember wash — token only. */
+  .menu-item--active {
+    background: color-mix(in srgb, var(--lava-500) 14%, transparent);
+    color: var(--lava-300);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lava-500) 25%, transparent);
+  }
+  .menu-item__check { color: var(--lava-400); }
+  /* Placeholder text in a trigger reads as muted, matching real Select behavior. */
+  .is-placeholder { color: var(--fg-muted); }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Forms</p>
+    <h1 class="forge-display">Se<span class="text-lava">lect</span></h1>
+    <p class="forge-body lede">
+      A glass trigger that opens a cast-glass menu. The closed
+      <strong style="color:var(--fg-primary)">forge-select</strong> shows the current value and a
+      chevron; the open menu is composed from <strong style="color:var(--fg-primary)">forge-sheet</strong>
+      floating above the trigger. Rendered with no JS — every state is shown statically below.
+    </p>
+
+    <hr class="forge-vein" style="margin:2.5rem 0 0" />
+
+    <!-- ── Closed trigger, with a chosen value ──────────────────────────── -->
+    <div class="row">
+      <span class="forge-eyebrow forge-eyebrow--muted">Trigger · value selected</span>
+      <button class="forge-select" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span>Basalt</span>
+        <!-- Chevron is decorative; the token color keeps it quiet. -->
+        <svg class="forge-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- ── Closed trigger, placeholder (no value yet) ───────────────────── -->
+    <div class="row">
+      <span class="forge-eyebrow forge-eyebrow--muted">Trigger · placeholder</span>
+      <button class="forge-select" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="is-placeholder">Select a material…</span>
+        <svg class="forge-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.5rem 0 0" />
+
+    <!-- ── Open state: trigger + floating forge-sheet menu ──────────────── -->
+    <div class="row">
+      <span class="forge-eyebrow forge-eyebrow--muted">Open · trigger + forge-sheet menu · one option highlighted</span>
+      <div class="combo">
+        <!-- Trigger switches to expanded; chevron points the same, rotation is app-side. -->
+        <button class="forge-select" type="button" aria-haspopup="listbox" aria-expanded="true"
+                style="border-color: var(--lava-500);">
+          <span>Basalt</span>
+          <svg class="forge-select__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        <!-- The popover: forge-sheet is the overlay surface; slim padding for a menu. -->
+        <div class="forge-sheet" role="listbox" aria-label="Material" style="padding: 0.4rem;">
+          <ul class="menu-list">
+            <li class="menu-item" role="option">Obsidian</li>
+            <!-- Highlighted / selected row -->
+            <li class="menu-item menu-item--active" role="option" aria-selected="true">
+              <span>Basalt</span>
+              <svg class="menu-item__check" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </li>
+            <li class="menu-item" role="option">Magma</li>
+            <li class="menu-item" role="option">Pumice</li>
+            <li class="menu-item" role="option">Tephra</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.5rem 0 0" />
+
+    <!-- ── Truth pointer ────────────────────────────────────────────────── -->
+    <div class="row">
+      <span class="forge-eyebrow forge-eyebrow--muted">Contract</span>
+      <p class="forge-small">
+        Classes: <span class="forge-mono">forge-select</span>,
+        <span class="forge-mono">forge-select__chevron</span>,
+        <span class="forge-mono">forge-sheet</span>. Menu rows are plain layout tinted with
+        <span class="forge-mono">--lava-500</span> / <span class="forge-mono">--lava-300</span> tokens.
+        Truth lives in <span class="forge-mono">../../../styles.css</span>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

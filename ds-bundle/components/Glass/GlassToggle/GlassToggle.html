@@ -1,0 +1,130 @@
+<!-- @dsCard group="Glass" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlassToggle — Forge Glass</title>
+<!-- The ONLY styling contract. Every forge-* class / token below lives here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/flex/spacing). The component *look* comes entirely
+     from forge-* classes + tokens — nothing decorative is invented here. */
+  .wrap   { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede   { max-width: 58ch; margin: 1rem 0 2.25rem; }
+  .states { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+  .cell   { display: flex; flex-direction: column; gap: 0.9rem; align-items: flex-start; }
+  .row    { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+  /* ── The switch, built from the material ──────────────────────────────
+     .tgl        : the forge-glass TRACK (translucent cast-glass pill)
+     .tgl__thumb : the circular thumb that slides across the track
+     [data-on]   : ON state — thumb shifted right, lit lava fill + glow
+     Sizing/positioning is layout; fills/edges/glow are tokens.            */
+  .tgl {
+    position: relative;
+    width: 5.25rem;
+    height: 2.6rem;
+    border-radius: var(--radius-full);
+    padding: 0;
+    cursor: pointer;
+  }
+  .tgl__thumb {
+    position: absolute;
+    top: 50%;
+    left: 0.32rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-full);
+    /* OFF look: neutral obsidian pebble with a cool refraction edge */
+    background:
+      linear-gradient(180deg, rgba(255, 220, 192, 0.10), transparent 60%),
+      var(--bg-elevated);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 0 var(--glass-edge);
+    transform: translateY(-50%);
+    transition: transform var(--dur) var(--ease-forge),
+      background var(--dur) var(--ease-forge),
+      box-shadow var(--dur) var(--ease-forge),
+      border-color var(--dur) var(--ease-forge);
+  }
+  /* ON: shift right, swap to a molten lava thumb with the lava glow token */
+  .tgl[data-on] { border-color: var(--glass-edge-hot); }
+  .tgl[data-on] .tgl__thumb {
+    transform: translate(2.65rem, -50%);
+    background: var(--lava-500);
+    border-color: transparent;
+    box-shadow: var(--glow-lava-strong), inset 0 1px 0 0 rgba(255, 220, 192, 0.4);
+  }
+
+  @media (max-width: 640px) { .states { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <!-- Header — mirrors the language of the foundation card -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Glass</p>
+    <h1 class="forge-display">Glass <span class="text-lava">Toggle</span></h1>
+    <p class="forge-body lede">
+      A switch cast from the signature material. The track is
+      <strong style="color:var(--fg-primary)">forge-glass</strong>; the thumb slides across it
+      and ignites — a neutral pebble when OFF, a lit lava core with glow when ON. The card below is
+      a CSS representation; the shipped component renders real refraction in WebGL.
+    </p>
+
+    <!-- Provenance badge: this is a 3D / R3F component -->
+    <div class="row">
+      <span class="forge-badge forge-badge--muted">WebGL · R3F</span>
+      <span class="forge-badge"><span class="forge-badge__dot"></span> MeshTransmissionMaterial</span>
+    </div>
+
+    <hr class="forge-vein" style="margin:2.25rem 0" />
+
+    <!-- ── Spec sheet: every state, each labeled with a mono eyebrow ─────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted">States</p>
+    <div class="states">
+
+      <!-- OFF state -->
+      <div class="forge-glass forge-glass--fringe" style="padding:1.5rem">
+        <div class="cell">
+          <p class="forge-eyebrow forge-eyebrow--muted">checked = false · OFF</p>
+          <!-- track is neutral glass; thumb parked left -->
+          <div class="forge-glass tgl" role="switch" aria-checked="false" aria-label="Off example">
+            <span class="tgl__thumb"></span>
+          </div>
+          <p class="forge-small" style="margin:0">Neutral pebble, cool edge. Track at rest.</p>
+        </div>
+      </div>
+
+      <!-- ON state -->
+      <div class="forge-glass forge-glass--hot forge-glass--fringe" style="padding:1.5rem">
+        <div class="cell">
+          <p class="forge-eyebrow">checked = true · ON</p>
+          <!-- hot track; thumb shifted right, lit lava + glow -->
+          <div class="forge-glass forge-glass--hot tgl" data-on role="switch" aria-checked="true" aria-label="On example">
+            <span class="tgl__thumb"></span>
+          </div>
+          <p class="forge-small" style="margin:0">Lava core, molten edge, <span class="text-lava">glow-lava</span> lit.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="forge-divider" style="margin:2.25rem 0" />
+
+    <!-- Inline usage row — the switch reading as one control beside a label -->
+    <p class="forge-eyebrow forge-eyebrow--muted">In context</p>
+    <div class="forge-glass forge-panel" style="margin-top:1rem">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <p class="forge-h3" style="margin:0">Ambient ember field</p>
+          <p class="forge-small" style="margin:.25rem 0 0">Toggle the rising-ember particles in the hero.</p>
+        </div>
+        <div class="forge-glass forge-glass--hot tgl" data-on role="switch" aria-checked="true" aria-label="Feature enabled">
+          <span class="tgl__thumb"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

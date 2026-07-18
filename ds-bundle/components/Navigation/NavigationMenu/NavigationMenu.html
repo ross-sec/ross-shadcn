@@ -1,0 +1,69 @@
+<!-- @dsCard group="Navigation" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NavigationMenu — Forge Glass</title>
+<!-- The ONLY styling contract. Every class below is defined here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. All component LOOK comes from forge-* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem; }
+  .spec { margin-top: 1.75rem; }
+  .spec > .forge-eyebrow { display: block; margin-bottom: 0.75rem; }
+
+  /* Top-nav sample: logo left, nav center-ish, CTA right */
+  .topnav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+  /* logo mark = small lava dot; color comes from the --lava-500 token, not raw hex */
+  .brand__dot { width: 0.7rem; height: 0.7rem; border-radius: var(--radius-full); background: var(--lava-500); box-shadow: var(--glow-lava); }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set</p>
+    <h1 class="forge-display" style="font-size: var(--text-h1)">Navigation<span class="text-lava">Menu</span></h1>
+    <p class="forge-body" style="max-width: 60ch; margin-top: 1rem">
+      A glass pill bar. <code class="forge-mono">forge-nav</code> is the cast-glass container;
+      each item is a <code class="forge-mono">forge-nav__link</code>, with one carrying
+      <code class="forge-mono">--active</code> for the current route.
+    </p>
+
+    <hr class="forge-vein" style="margin: 2rem 0" />
+
+    <!-- ── Spec 1 · the pill bar in isolation ─────────────────────────── -->
+    <div class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">Nav pill · links + active state</span>
+      <nav class="forge-nav" aria-label="Primary">
+        <a class="forge-nav__link forge-nav__link--active" href="#" aria-current="page">Overview</a>
+        <a class="forge-nav__link" href="#">Components</a>
+        <a class="forge-nav__link" href="#">Tokens</a>
+        <a class="forge-nav__link" href="#">Playground</a>
+        <a class="forge-nav__link" href="#">Docs</a>
+      </nav>
+    </div>
+
+    <!-- ── Spec 2 · full top-nav: brand + pill + CTA ──────────────────── -->
+    <div class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">Application top bar</span>
+      <div class="topnav">
+        <!-- Logo mark: lava dot token + wordmark in the display face -->
+        <div class="brand">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="forge-h3" style="font-size: var(--text-body); letter-spacing: -0.01em">forge<span class="text-lava">glass</span></span>
+        </div>
+
+        <nav class="forge-nav" aria-label="Sections">
+          <a class="forge-nav__link forge-nav__link--active" href="#" aria-current="page">Home</a>
+          <a class="forge-nav__link" href="#">Product</a>
+          <a class="forge-nav__link" href="#">Pricing</a>
+        </nav>
+
+        <button class="forge-btn forge-btn--primary">Get started</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

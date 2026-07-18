@@ -1,0 +1,174 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Motion — Forge Glass Foundations</title>
+
+<!-- The ONE styling contract. Every token / forge-* class below lives here. -->
+<style>@import url("../../../styles.css");</style>
+
+<!--
+  Local layout only. No component *look* is defined here — colors come from
+  tokens, motion comes from the contract's own @keyframes (forge-pulse-glow via
+  the `forge-pulse` class, plus forge-ember-rise and forge-shimmer referenced by
+  name). We only wire duration/easing/geometry, all sourced from --dur* / --ease-forge.
+-->
+<style>
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 60ch; margin: 1rem 0 2.25rem; }
+
+  /* Each spec row: mono caption above, live demo below. */
+  .spec { margin-top: 2.25rem; }
+  .spec > .forge-eyebrow { display: block; margin-bottom: 0.9rem; }
+
+  /* ── Pulse tile: geometry only; the glow animation is the contract class. ── */
+  .pulse-tile {
+    display: grid;
+    place-content: center;
+    gap: 0.35rem;
+    text-align: center;
+    min-height: 8rem;
+    padding: 1.5rem;
+  }
+
+  /* ── Ember field: dots drift upward on the contract's forge-ember-rise. ──── */
+  .ember-field {
+    position: relative;
+    height: 9rem;
+    padding: 1.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1.6rem;
+  }
+  .ember {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    /* Look = token colors; motion = contract keyframe. */
+    background: var(--lava-400);
+    box-shadow: 0 0 10px var(--lava-500);
+    /* forge-ember-rise defined in styles.css */
+    animation: forge-ember-rise 3.2s var(--ease-forge) infinite;
+  }
+  .ember:nth-child(2) { animation-delay: 0.5s;  background: var(--lava-300); }
+  .ember:nth-child(3) { animation-delay: 1.1s;  }
+  .ember:nth-child(4) { animation-delay: 1.7s;  background: var(--lava-300); }
+  .ember:nth-child(5) { animation-delay: 2.4s;  }
+
+  /* ── Shimmer bar: the contract's forge-shimmer sweep across a lava gradient. ── */
+  .shimmer-bar {
+    height: 0.9rem;
+    border-radius: var(--radius-full);
+    background: linear-gradient(
+      100deg,
+      var(--bg-elevated) 30%,
+      color-mix(in srgb, var(--lava-500) 40%, transparent) 50%,
+      var(--bg-elevated) 70%
+    );
+    background-size: 200% 100%;
+    /* forge-shimmer defined in styles.css */
+    animation: forge-shimmer 1.8s var(--ease-forge) infinite;
+  }
+  .shimmer-bar + .shimmer-bar { margin-top: 0.75rem; }
+  .shimmer-bar.w-3\/4 { width: 75%; }
+  .shimmer-bar.w-1\/2 { width: 50%; }
+
+  /* Token readout chips under each demo. */
+  .readout { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Foundations</p>
+    <h1 class="forge-display"><span class="text-lava">Motion</span></h1>
+    <p class="forge-body lede">
+      Ambient forge atmosphere — heat that reads as <strong style="color:var(--fg-primary)">alive</strong>,
+      never as decoration. All motion runs on the contract's own keyframes and the
+      shared easing/duration tokens, so timing stays one system. Used sparingly, and
+      fully disabled under <span class="forge-mono">prefers-reduced-motion</span>.
+    </p>
+
+    <hr class="forge-vein" style="margin:0 0 0.5rem" />
+
+    <!-- ══ PULSE ═══════════════════════════════════════════════════════════ -->
+    <section class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">forge-pulse · glow breathe · 2.6s · --ease-forge</span>
+      <div class="forge-glass forge-glass--hot forge-pulse pulse-tile">
+        <p class="forge-eyebrow">.forge-pulse</p>
+        <p class="forge-h3">Molten breathe</p>
+        <p class="forge-small">glow oscillates --glow-lava ⇄ --glow-lava-strong</p>
+      </div>
+      <div class="readout">
+        <span class="forge-badge forge-badge--muted forge-mono">@keyframes forge-pulse-glow</span>
+        <span class="forge-badge forge-badge--muted forge-mono">--ease-forge</span>
+        <span class="forge-badge forge-badge--muted forge-mono">dur ≈ 2.6s</span>
+      </div>
+    </section>
+
+    <hr class="forge-divider" style="margin:2.25rem 0 0" />
+
+    <!-- ══ EMBER RISE ══════════════════════════════════════════════════════ -->
+    <section class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">forge-ember-rise · particle drift · 3.2s · --ease-forge · staggered</span>
+      <div class="forge-glass ember-field">
+        <!-- Five embers, staggered delays; each rides the contract keyframe. -->
+        <span class="ember"></span>
+        <span class="ember"></span>
+        <span class="ember"></span>
+        <span class="ember"></span>
+        <span class="ember"></span>
+      </div>
+      <div class="readout">
+        <span class="forge-badge forge-badge--muted forge-mono">@keyframes forge-ember-rise</span>
+        <span class="forge-badge forge-badge--muted forge-mono">--lava-400 / --lava-300</span>
+        <span class="forge-badge forge-badge--muted forge-mono">delay 0 → 2.4s</span>
+      </div>
+    </section>
+
+    <hr class="forge-divider" style="margin:2.25rem 0 0" />
+
+    <!-- ══ SHIMMER ═════════════════════════════════════════════════════════ -->
+    <section class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">forge-shimmer · loading sweep · 1.8s · --ease-forge</span>
+      <div class="forge-glass forge-glass--frost" style="padding:1.5rem">
+        <p class="forge-eyebrow" style="margin-bottom:0.9rem">Skeleton / loading state</p>
+        <div class="shimmer-bar"></div>
+        <div class="shimmer-bar w-3/4"></div>
+        <div class="shimmer-bar w-1/2"></div>
+      </div>
+      <div class="readout">
+        <span class="forge-badge forge-badge--muted forge-mono">@keyframes forge-shimmer</span>
+        <span class="forge-badge forge-badge--muted forge-mono">background-size 200%</span>
+        <span class="forge-badge forge-badge--muted forge-mono">--dur values</span>
+      </div>
+    </section>
+
+    <hr class="forge-vein" style="margin:2.5rem 0 1.5rem" />
+
+    <!-- ══ TOKENS + REDUCED MOTION NOTE ════════════════════════════════════ -->
+    <section>
+      <p class="forge-eyebrow forge-eyebrow--muted">Motion tokens</p>
+      <div class="readout" style="margin-top:0.9rem">
+        <span class="forge-badge forge-mono">--ease-forge</span>
+        <span class="forge-badge forge-mono">--dur-fast · 0.18s</span>
+        <span class="forge-badge forge-mono">--dur · 0.3s</span>
+        <span class="forge-badge forge-mono">--dur-slow · 0.6s</span>
+      </div>
+      <div class="forge-card forge-card--glass" style="margin-top:1.25rem">
+        <p class="forge-card__title">Reduced motion is a hard stop</p>
+        <p class="forge-card__desc">
+          Under <span class="forge-mono">@media (prefers-reduced-motion: reduce)</span> the contract
+          zeroes every animation and cancels <span class="forge-mono">.forge-pulse</span> outright. Ember
+          drift and shimmer collapse to a single static frame — no opt-in required, it ships in styles.css.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

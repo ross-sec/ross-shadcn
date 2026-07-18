@@ -1,0 +1,497 @@
+/* ============================================================================
+   FORGE GLASS — Ross CSS / shadcn Set
+   The single styling contract for the whole design system.
+
+   Every rendered design receives this file's @import closure, so ALL tokens,
+   fonts, and component classes must be reachable from here. Components style
+   themselves exclusively with the tokens and `forge-*` classes defined below —
+   no ad-hoc hex values, no invented class names.
+
+   Direction: lava-on-obsidian, the accent behaves as a MATERIAL. Flat 2D
+   surfaces simulate cast volcanic glass (translucency, refraction edge,
+   inner ember glow); 3D components use real refraction. One material read.
+   ========================================================================== */
+
+/* Remote fonts. If the renderer blocks remote @import, self-host into fonts/. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ── Obsidian surfaces ─────────────────────────────────────────────── */
+  --bg-deep: #050306;      /* deepest page background */
+  --bg-surface: #0C0806;   /* section / raised page */
+  --bg-card: #160E0A;      /* solid card fill */
+  --bg-elevated: #1C120E;  /* elevated / popover */
+
+  /* ── Lava ramp ─────────────────────────────────────────────────────── */
+  --lava-600: #E03D00;
+  --lava-500: #FF4D00;     /* primary accent (hot) */
+  --lava-400: #FF7A00;     /* secondary ember */
+  --lava-300: #FFA040;     /* warm highlight */
+  --lava-200: #FFC080;
+  --lava-100: #FFDCC0;
+
+  /* ── Foreground ────────────────────────────────────────────────────── */
+  --fg-primary: #EDE4DE;   /* headlines */
+  --fg-body: #B8A89E;      /* body copy */
+  --fg-muted: #7A685C;     /* captions, meta */
+  --fg-dim: #5A4A40;       /* disabled, faint */
+  --fg-on-lava: #1A0A02;   /* text on a lava fill */
+
+  /* ── Borders ───────────────────────────────────────────────────────── */
+  --border: #281C14;
+  --border-light: #3A2A20;
+  --border-active: var(--lava-500);
+
+  /* ── GLASS — the signature material ────────────────────────────────── */
+  --glass-fill: rgba(22, 14, 10, 0.55);         /* translucent obsidian */
+  --glass-fill-strong: rgba(22, 14, 10, 0.74);
+  --glass-blur: 16px;
+  --glass-saturate: 1.3;
+  --glass-edge: rgba(255, 220, 192, 0.22);       /* cool refraction highlight */
+  --glass-edge-hot: rgba(255, 122, 0, 0.50);     /* hot molten edge */
+  --glass-top-sheen: rgba(255, 255, 255, 0.10);  /* top light sweep */
+  --glass-inner-glow: rgba(255, 77, 0, 0.18);    /* ember rising from below */
+  --glass-fringe-warm: rgba(255, 77, 0, 0.45);   /* chromatic edge (warm) */
+  --glass-fringe-cool: rgba(90, 140, 255, 0.30); /* chromatic edge (cool) */
+
+  /* ── Radius ────────────────────────────────────────────────────────── */
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.6);
+  --radius-2xl: calc(var(--radius) * 2.4);
+  --radius-full: 999px;
+
+  /* ── Elevation & glow ──────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-glass:
+    0 8px 32px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 0 var(--glass-edge),
+    inset 0 0 0 1px rgba(255, 77, 0, 0.04);
+  --glow-lava: 0 0 20px color-mix(in srgb, var(--lava-500) 30%, transparent);
+  --glow-lava-strong: 0 0 34px color-mix(in srgb, var(--lava-500) 48%, transparent);
+
+  /* ── Type ──────────────────────────────────────────────────────────── */
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Type scale (fluid where it matters) */
+  --text-display: clamp(2.5rem, 7vw, 5.5rem);
+  --text-h1: clamp(2rem, 4vw, 3rem);
+  --text-h2: clamp(1.5rem, 3vw, 2rem);
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --text-label: 0.6875rem;
+
+  /* ── Motion ────────────────────────────────────────────────────────── */
+  --ease-forge: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 0.18s;
+  --dur: 0.3s;
+  --dur-slow: 0.6s;
+}
+
+/* ── Preview host baseline (so cards render on-brand standalone) ───────── */
+.forge-root,
+body.forge-root {
+  margin: 0;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(255, 77, 0, 0.10), transparent 55%),
+    var(--bg-deep);
+  color: var(--fg-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.forge-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lava-300);
+}
+.forge-eyebrow--muted { color: var(--fg-muted); }
+
+.forge-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--text-display);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--fg-primary);
+  margin: 0;
+}
+.forge-h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-h1); line-height: 1.05; letter-spacing: -0.02em; color: var(--fg-primary); margin: 0; }
+.forge-h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h2); line-height: 1.1; letter-spacing: -0.01em; color: var(--fg-primary); margin: 0; }
+.forge-h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h3); line-height: 1.2; color: var(--fg-primary); margin: 0; }
+.forge-body { font-family: var(--font-body); font-size: var(--text-body); line-height: 1.6; color: var(--fg-body); }
+.forge-small { font-size: var(--text-sm); line-height: 1.5; color: var(--fg-body); }
+.forge-mono { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--fg-body); }
+
+.text-lava {
+  background: linear-gradient(100deg, var(--lava-500), var(--lava-400) 45%, var(--lava-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-fg { color: var(--fg-primary); }
+.text-fg-body { color: var(--fg-body); }
+.text-fg-muted { color: var(--fg-muted); }
+
+/* ============================================================================
+   GLASS — the material. Compose onto any block element.
+   ========================================================================== */
+.forge-glass {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(255, 220, 192, 0.05), transparent 42%),
+    var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+  overflow: hidden;
+}
+/* Top refraction sheen */
+.forge-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--glass-top-sheen), transparent 22%);
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+/* Inner ember glow rising from the base */
+.forge-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(120% 80% at 50% 118%, var(--glass-inner-glow), transparent 60%);
+}
+/* Keep real content above the sheen layer */
+.forge-glass > * { position: relative; z-index: 1; }
+
+/* Hotter, more molten */
+.forge-glass--hot {
+  border-color: var(--glass-edge-hot);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.55),
+    0 0 26px rgba(255, 77, 0, 0.20),
+    inset 0 1px 0 0 rgba(255, 220, 192, 0.18);
+}
+.forge-glass--hot::after {
+  background: radial-gradient(120% 90% at 50% 120%, rgba(255, 77, 0, 0.30), transparent 62%);
+}
+/* Cooler frost — more blur, cool edge */
+.forge-glass--frost {
+  --glass-blur: 24px;
+  background: rgba(18, 16, 20, 0.50);
+  border-color: rgba(200, 210, 230, 0.16);
+}
+.forge-glass--frost::after {
+  background: radial-gradient(120% 90% at 50% 120%, rgba(120, 150, 255, 0.10), transparent 60%);
+}
+/* Chromatic refraction fringe — add for the strongest glass read */
+.forge-glass--fringe {
+  box-shadow:
+    var(--shadow-glass),
+    2px 0 0 -1px var(--glass-fringe-warm) inset,
+    -2px 0 0 -1px var(--glass-fringe-cool) inset;
+}
+.forge-glass--strong { background: var(--glass-fill-strong); }
+
+/* A larger glass surface to lay UI on/behind */
+.forge-panel {
+  padding: 1.75rem;
+  border-radius: var(--radius-xl);
+}
+
+/* Glowing lava vein / seam — dividers, edges, welds */
+.forge-vein {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--lava-500) 20%, var(--lava-300) 50%, var(--lava-500) 80%, transparent);
+  box-shadow: 0 0 8px rgba(255, 77, 0, 0.4);
+}
+.forge-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+}
+
+/* ============================================================================
+   BUTTON
+   ========================================================================== */
+.forge-btn {
+  --_pad-y: 0.625rem;
+  --_pad-x: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: var(--_pad-y) var(--_pad-x);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease-forge),
+    box-shadow var(--dur) var(--ease-forge),
+    border-color var(--dur) var(--ease-forge),
+    transform var(--dur-fast) var(--ease-forge);
+}
+.forge-btn:focus-visible { outline: 2px solid var(--lava-400); outline-offset: 2px; }
+.forge-btn:active { transform: translateY(1px); }
+.forge-btn[disabled], .forge-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.forge-btn--primary {
+  background: var(--lava-500);
+  color: var(--fg-on-lava);
+  box-shadow: var(--glow-lava);
+}
+.forge-btn--primary:hover { background: var(--lava-400); box-shadow: var(--glow-lava-strong); }
+
+/* Glass button — the material as an action */
+.forge-btn--glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-color: var(--glass-edge);
+  color: var(--fg-primary);
+  box-shadow: inset 0 1px 0 0 var(--glass-edge);
+}
+.forge-btn--glass:hover { border-color: var(--glass-edge-hot); box-shadow: inset 0 1px 0 0 var(--glass-edge), 0 0 20px rgba(255, 77, 0, 0.18); }
+
+.forge-btn--outline {
+  background: transparent;
+  border-color: var(--border-light);
+  color: var(--fg-primary);
+}
+.forge-btn--outline:hover { border-color: var(--lava-500); color: var(--lava-300); }
+
+.forge-btn--ghost { background: transparent; color: var(--fg-body); }
+.forge-btn--ghost:hover { background: rgba(255, 77, 0, 0.08); color: var(--fg-primary); }
+
+/* sizes */
+.forge-btn--sm { --_pad-y: 0.45rem; --_pad-x: 0.85rem; font-size: var(--text-xs); }
+.forge-btn--lg { --_pad-y: 0.8rem; --_pad-x: 1.5rem; font-size: var(--text-body); }
+
+/* ============================================================================
+   BADGE
+   ========================================================================== */
+.forge-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--lava-500);
+  background: color-mix(in srgb, var(--lava-500) 12%, transparent);
+  color: var(--lava-300);
+}
+.forge-badge--solid { background: var(--lava-500); color: var(--fg-on-lava); border-color: transparent; }
+.forge-badge--glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: var(--glass-edge);
+  color: var(--fg-primary);
+}
+.forge-badge--muted { border-color: var(--border-light); background: transparent; color: var(--fg-muted); }
+.forge-badge__dot { width: 0.4rem; height: 0.4rem; border-radius: var(--radius-full); background: var(--lava-400); box-shadow: 0 0 8px var(--lava-500); }
+
+/* ============================================================================
+   CARD
+   ========================================================================== */
+.forge-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  padding: 1.5rem;
+  transition: border-color var(--dur) var(--ease-forge), box-shadow var(--dur) var(--ease-forge);
+}
+.forge-card:hover { border-color: color-mix(in srgb, var(--lava-500) 30%, var(--border)); box-shadow: 0 0 30px rgba(255, 77, 0, 0.06); }
+.forge-card__title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); color: var(--fg-primary); margin: 0 0 0.5rem; }
+.forge-card__desc { font-size: var(--text-sm); line-height: 1.55; color: var(--fg-body); margin: 0; }
+
+/* Glass card — same slots, cast-glass surface */
+.forge-card--glass {
+  border: 1px solid var(--glass-edge);
+  background:
+    linear-gradient(180deg, rgba(255, 220, 192, 0.05), transparent 42%),
+    var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--shadow-glass);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.forge-card--glass::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(120% 80% at 50% 118%, var(--glass-inner-glow), transparent 60%);
+}
+
+/* ============================================================================
+   INPUT / TEXTAREA / LABEL
+   ========================================================================== */
+.forge-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-primary);
+  margin-bottom: 0.4rem;
+}
+.forge-input, .forge-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--fg-primary);
+  background: var(--glass-fill);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur) var(--ease-forge), box-shadow var(--dur) var(--ease-forge);
+}
+.forge-input::placeholder, .forge-textarea::placeholder { color: var(--fg-muted); }
+.forge-input:focus, .forge-textarea:focus {
+  outline: none;
+  border-color: var(--lava-500);
+  box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.15);
+}
+.forge-textarea { min-height: 6rem; resize: vertical; }
+
+/* ============================================================================
+   TABS
+   ========================================================================== */
+.forge-tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border); }
+.forge-tab {
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-body);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-forge), color var(--dur) var(--ease-forge);
+}
+.forge-tab:hover { color: var(--fg-primary); }
+.forge-tab[aria-selected="true"], .forge-tab--active {
+  background: color-mix(in srgb, var(--lava-500) 14%, transparent);
+  color: var(--lava-300);
+  box-shadow: inset 0 0 0 1px rgba(255, 77, 0, 0.25);
+}
+
+/* ============================================================================
+   SELECT (trigger styling)
+   ========================================================================== */
+.forge-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 12rem;
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--fg-primary);
+  background: var(--glass-fill);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.forge-select:hover { border-color: var(--lava-500); }
+.forge-select__chevron { color: var(--fg-muted); }
+
+/* ============================================================================
+   SHEET / PANEL SURFACE (overlay container)
+   ========================================================================== */
+.forge-sheet {
+  padding: 1.75rem;
+  border-radius: var(--radius-xl);
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(22px) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(22px) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-glass), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================================
+   NAVIGATION
+   ========================================================================== */
+.forge-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--glass-fill);
+  backdrop-filter: blur(14px) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(14px) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+}
+.forge-nav__link {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-body);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-forge), background var(--dur) var(--ease-forge);
+}
+.forge-nav__link:hover { color: var(--fg-primary); background: rgba(255, 77, 0, 0.08); }
+.forge-nav__link--active { color: var(--lava-300); }
+
+/* ============================================================================
+   MOTION — ambient forge atmosphere (used sparingly; respects reduced-motion)
+   ========================================================================== */
+@keyframes forge-ember-rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-120px) scale(0.4); opacity: 0; }
+}
+@keyframes forge-pulse-glow {
+  0%, 100% { box-shadow: var(--glow-lava); }
+  50% { box-shadow: var(--glow-lava-strong); }
+}
+@keyframes forge-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.forge-pulse { animation: forge-pulse-glow 2.6s var(--ease-forge) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+  .forge-pulse { animation: none; }
+}

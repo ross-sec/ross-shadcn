@@ -1,0 +1,101 @@
+<!-- @dsCard group="Display" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Badge — Forge Glass</title>
+<!-- The one styling contract. Every forge-* class + token below is defined here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/gap/spacing). All component LOOK comes from forge-* classes. */
+  .wrap  { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede  { max-width: 58ch; margin: 1rem 0 2.25rem; }
+  /* A labeled spec row: mono caption on the left, live specimens on the right. */
+  .spec  { display: grid; grid-template-columns: 200px 1fr; gap: 1.25rem;
+           align-items: center; padding: 1.25rem 0; }
+  .spec + .spec { border-top: 1px solid var(--border); }
+  .row   { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .cap   { display: block; }
+  .cap small { display: block; margin-top: 0.4rem; }
+  @media (max-width: 640px) { .spec { grid-template-columns: 1fr; gap: 0.6rem; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Display</p>
+    <h1 class="forge-display"><span class="text-lava">Badge</span></h1>
+    <p class="forge-body lede">
+      A compact pill for status, counts, and labels. Four surface reads — a lava
+      outline by default, a hot <strong style="color:var(--fg-primary)">solid</strong> fill,
+      the cast-glass <strong style="color:var(--fg-primary)">material</strong>, and a
+      quiet muted variant — plus an optional glowing status dot.
+    </p>
+
+    <hr class="forge-vein" style="margin:0 0 0.5rem" />
+
+    <!-- ── Variant: default (lava outline) ────────────────────────────── -->
+    <div class="spec">
+      <span class="cap forge-eyebrow">default
+        <small class="forge-eyebrow forge-eyebrow--muted">.forge-badge</small>
+      </span>
+      <div class="row">
+        <span class="forge-badge">Stable</span>
+        <span class="forge-badge">v2.4.0</span>
+        <span class="forge-badge">Beta</span>
+      </div>
+    </div>
+
+    <!-- ── Variant: solid (hot lava fill) ─────────────────────────────── -->
+    <div class="spec">
+      <span class="cap forge-eyebrow">solid
+        <small class="forge-eyebrow forge-eyebrow--muted">.forge-badge--solid</small>
+      </span>
+      <div class="row">
+        <span class="forge-badge forge-badge--solid">New</span>
+        <span class="forge-badge forge-badge--solid">Live</span>
+        <span class="forge-badge forge-badge--solid">Pro</span>
+      </div>
+    </div>
+
+    <!-- ── Variant: glass (cast-glass material) ───────────────────────── -->
+    <div class="spec">
+      <span class="cap forge-eyebrow">glass
+        <small class="forge-eyebrow forge-eyebrow--muted">.forge-badge--glass</small>
+      </span>
+      <div class="row">
+        <span class="forge-badge forge-badge--glass">Preview</span>
+        <span class="forge-badge forge-badge--glass">Draft</span>
+        <span class="forge-badge forge-badge--glass">Synced</span>
+      </div>
+    </div>
+
+    <!-- ── Variant: muted (quiet meta label) ──────────────────────────── -->
+    <div class="spec">
+      <span class="cap forge-eyebrow">muted
+        <small class="forge-eyebrow forge-eyebrow--muted">.forge-badge--muted</small>
+      </span>
+      <div class="row">
+        <span class="forge-badge forge-badge--muted">Archived</span>
+        <span class="forge-badge forge-badge--muted">Deprecated</span>
+        <span class="forge-badge forge-badge--muted">Internal</span>
+      </div>
+    </div>
+
+    <!-- ── Add-on: status dot (compose onto any variant) ──────────────── -->
+    <div class="spec">
+      <span class="cap forge-eyebrow">with dot
+        <small class="forge-eyebrow forge-eyebrow--muted">.forge-badge__dot</small>
+      </span>
+      <div class="row">
+        <span class="forge-badge"><span class="forge-badge__dot"></span>Online</span>
+        <span class="forge-badge forge-badge--glass"><span class="forge-badge__dot"></span>Running</span>
+        <span class="forge-badge forge-badge--muted"><span class="forge-badge__dot"></span>Idle</span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

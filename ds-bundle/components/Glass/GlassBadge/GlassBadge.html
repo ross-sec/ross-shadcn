@@ -1,0 +1,112 @@
+<!-- @dsCard group="Glass" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlassBadge — Forge Glass</title>
+<!-- The one styling contract. Every class below is defined here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. The component *look* comes entirely from forge-* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 58ch; margin: 1rem 0 2.5rem; }
+
+  /* A spec-sheet row: mono caption on the left, live specimens on the right. */
+  .spec { margin-top: 2rem; }
+  .spec__cap { margin-bottom: 0.75rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
+
+  /* Size utilities — badges have no built-in size modifiers, so scale the
+     whole pill with font-size. Everything inside is em-relative, so the
+     material read holds at every scale. */
+  .sz-sm  { font-size: 0.62rem; }
+  .sz-md  { font-size: 0.75rem; }  /* default badge size */
+  .sz-lg  { font-size: 0.95rem; }
+  .sz-xl  { font-size: 1.2rem; }
+
+  /* A darker slab so the glass material has something to refract against. */
+  .stage {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem;
+    padding: 1.5rem; border-radius: var(--radius-lg);
+    background:
+      radial-gradient(80% 120% at 20% 0%, rgba(255, 122, 0, 0.12), transparent 60%),
+      var(--bg-surface);
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Glass · kind 3d</p>
+    <h1 class="forge-display">Glass<span class="text-lava">Badge</span></h1>
+    <p class="forge-body lede">
+      A cast-glass pill. The flat variant here is the same
+      <strong style="color:var(--fg-primary)">substance</strong> as the WebGL
+      <code class="forge-mono">&lt;GlassBadge&gt;</code> — translucent obsidian,
+      cool refraction edge, ember rising from below. Shown beside the lava
+      outline and solid variants so the material read is clear at small scale.
+    </p>
+
+    <hr class="forge-vein" style="margin:2rem 0" />
+
+    <!-- ── Variants side by side ──────────────────────────────────────── -->
+    <div class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted spec__cap">Variants · one label, three materials</p>
+      <div class="stage">
+        <span class="forge-badge">Outline</span>
+        <span class="forge-badge forge-badge--solid">Solid</span>
+        <span class="forge-badge forge-badge--glass">Glass</span>
+        <span class="forge-badge forge-badge--muted">Muted</span>
+      </div>
+    </div>
+
+    <!-- ── Glass across sizes ─────────────────────────────────────────── -->
+    <div class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted spec__cap">forge-badge--glass · sizes</p>
+      <div class="stage">
+        <span class="forge-badge forge-badge--glass sz-sm">v2.4.0</span>
+        <span class="forge-badge forge-badge--glass sz-md">Beta</span>
+        <span class="forge-badge forge-badge--glass sz-lg">Molten</span>
+        <span class="forge-badge forge-badge--glass sz-xl">Forge</span>
+      </div>
+    </div>
+
+    <!-- ── Status dot ─────────────────────────────────────────────────── -->
+    <div class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted spec__cap">With status dot · __dot leads the label</p>
+      <div class="stage">
+        <span class="forge-badge forge-badge--glass">
+          <span class="forge-badge__dot"></span>Live
+        </span>
+        <span class="forge-badge">
+          <span class="forge-badge__dot"></span>Active
+        </span>
+        <span class="forge-badge forge-badge--solid">
+          <span class="forge-badge__dot"></span>Hot
+        </span>
+      </div>
+    </div>
+
+    <!-- ── Material read at scale ─────────────────────────────────────── -->
+    <div class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted spec__cap">Small-scale legibility · glass vs outline vs solid</p>
+      <div class="stage" style="gap:1.4rem">
+        <span class="forge-badge forge-badge--glass sz-sm">GLASS</span>
+        <span class="forge-badge sz-sm">OUTLINE</span>
+        <span class="forge-badge forge-badge--solid sz-sm">SOLID</span>
+        <span class="forge-badge forge-badge--muted sz-sm">MUTED</span>
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.5rem 0" />
+    <p class="forge-small text-fg-muted">
+      Static preview: WebGL will not run inside the card, so this is a faithful
+      CSS-glass representation. The real refracting component lives in
+      <code class="forge-mono">GlassBadge.jsx</code>.
+    </p>
+  </div>
+</body>
+</html>

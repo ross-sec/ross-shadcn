@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>@import url("../styles.css");</style>
+<style>
+  html, body { margin: 0; }
+  .banner { width: 1280px; background: #050306; font-family: var(--font-body); padding: 56px 64px 60px; box-sizing: border-box; }
+  .head { margin-bottom: 34px; }
+  .head h2 { font-family: var(--font-display); font-weight: 800; font-size: 40px; letter-spacing: -0.02em; color: var(--fg-primary); margin: 10px 0 8px; }
+  .head p { font-size: 16px; color: var(--fg-body); margin: 0; max-width: 66ch; }
+  .head p b { color: var(--fg-primary); font-weight: 600; }
+  /* checkerboard so translucency is provable */
+  .proof { border-radius: var(--radius-xl); padding: 30px;
+    background-color: #0a0608;
+    background-image:
+      linear-gradient(45deg, #17100c 25%, transparent 25%),
+      linear-gradient(-45deg, #17100c 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #17100c 75%),
+      linear-gradient(-45deg, transparent 75%, #17100c 75%);
+    background-size: 26px 26px;
+    background-position: 0 0, 0 13px, 13px -13px, -13px 0;
+  }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .p { padding: 20px; min-height: 128px; display:flex; flex-direction: column; justify-content: flex-end; }
+  .p .n { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--fg-primary); margin: 6px 0 2px; }
+  .p .d { font-size: 12.5px; color: var(--fg-body); margin: 0; }
+</style>
+</head>
+<body class="forge-root">
+  <div class="banner">
+    <div class="head">
+      <span class="forge-eyebrow">The signature material</span>
+      <h2>Cast volcanic glass</h2>
+      <p>Every surface is one recipe — translucent obsidian under a <b>refraction sheen</b>, lit from below by an <b>inner ember glow</b>, edged with a <b>chromatic fringe</b>. Temperature and density are modifiers, not new materials.</p>
+    </div>
+    <div class="proof">
+      <div class="row">
+        <div class="forge-glass p"><span class="forge-eyebrow">base</span><div class="n">forge-glass</div><p class="d">The substance.</p></div>
+        <div class="forge-glass forge-glass--hot p"><span class="forge-eyebrow">molten</span><div class="n">--hot</div><p class="d">Near the fire.</p></div>
+        <div class="forge-glass forge-glass--frost p"><span class="forge-eyebrow forge-eyebrow--muted">cooled</span><div class="n">--frost</div><p class="d">Quenched, deeper blur.</p></div>
+        <div class="forge-glass forge-glass--fringe forge-glass--hot p"><span class="forge-eyebrow">refraction</span><div class="n">--fringe</div><p class="d">Light splits at the edge.</p></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

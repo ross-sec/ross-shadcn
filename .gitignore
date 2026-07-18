@@ -47,7 +47,6 @@ next-env.d.ts
 docs/superpowers
 
 # design-sync (local tooling — synced to claude.ai/design, never to git)
-/ds-bundle/
 /.design-sync/
 
 # webapp (private, never published — only registry.json/registry/public/r are)

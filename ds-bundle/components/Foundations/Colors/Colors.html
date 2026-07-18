@@ -1,0 +1,237 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Colors — Forge Glass Foundations</title>
+<!-- The ONLY styling contract. Every token / forge-* class below lives here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/flex/spacing). All *look* comes from the contract. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 60ch; margin: 1rem 0 0; }
+
+  /* A palette group = eyebrow caption + responsive swatch grid */
+  .group { margin-top: 2.5rem; }
+  .group__head { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1rem; }
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.85rem;
+  }
+
+  /* One swatch tile: a color chip stacked over its hex + token readout.
+     The chip color is the only place a raw var() drives a background — that is
+     the whole point of a palette (you must SEE the token's value). Everything
+     else on the tile is contract typography. */
+  .tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+  }
+  .tile__chip { height: 4.5rem; width: 100%; }
+  .tile__meta { padding: 0.6rem 0.7rem 0.7rem; }
+  .tile__hex { display: block; }
+  .tile__token { display: block; margin-top: 0.15rem; word-break: break-all; }
+
+  /* Foreground swatches sit on obsidian, not a fill — show the ink itself as text */
+  .ink { display: flex; align-items: center; justify-content: center; height: 4.5rem; font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; }
+  .ink--onlava { background: var(--lava-500); }
+
+  /* Border swatches: a ruled frame, since the token IS an edge, not a fill */
+  .tile__chip--border { display: grid; place-items: center; background: var(--bg-surface); }
+  .border-demo { width: 3.5rem; height: 2.25rem; border-radius: var(--radius-sm); background: var(--bg-card); }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Foundations · Palette</p>
+    <h1 class="forge-display"><span class="text-lava">Colors</span></h1>
+    <p class="forge-body lede">
+      The complete Forge Glass palette. Obsidian is the ground, lava is the heat,
+      foreground is the ink. Every value is a CSS custom property — build UIs with
+      the <code class="forge-mono">--token</code>, never the hex.
+    </p>
+
+    <hr class="forge-vein" style="margin:2rem 0 0" />
+
+    <!-- ── Obsidian surfaces ──────────────────────────────────────────── -->
+    <section class="group">
+      <div class="group__head">
+        <p class="forge-eyebrow forge-eyebrow--muted">Obsidian · surfaces</p>
+      </div>
+      <div class="swatch-grid">
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--bg-deep)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#050306</span>
+            <span class="tile__token forge-mono text-fg-muted">--bg-deep</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--bg-surface)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#0C0806</span>
+            <span class="tile__token forge-mono text-fg-muted">--bg-surface</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--bg-card)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#160E0A</span>
+            <span class="tile__token forge-mono text-fg-muted">--bg-card</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--bg-elevated)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#1C120E</span>
+            <span class="tile__token forge-mono text-fg-muted">--bg-elevated</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Lava ramp (600 → 100) ──────────────────────────────────────── -->
+    <section class="group">
+      <div class="group__head">
+        <p class="forge-eyebrow">Lava · ramp 600 → 100</p>
+      </div>
+      <div class="swatch-grid">
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--lava-600)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#E03D00</span>
+            <span class="tile__token forge-mono text-fg-muted">--lava-600</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--lava-500)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#FF4D00</span>
+            <span class="tile__token forge-mono text-fg-muted">--lava-500</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--lava-400)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#FF7A00</span>
+            <span class="tile__token forge-mono text-fg-muted">--lava-400</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--lava-300)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#FFA040</span>
+            <span class="tile__token forge-mono text-fg-muted">--lava-300</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--lava-200)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#FFC080</span>
+            <span class="tile__token forge-mono text-fg-muted">--lava-200</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip" style="background:var(--lava-100)"></div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#FFDCC0</span>
+            <span class="tile__token forge-mono text-fg-muted">--lava-100</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Foreground (ink on obsidian) ───────────────────────────────── -->
+    <section class="group">
+      <div class="group__head">
+        <p class="forge-eyebrow forge-eyebrow--muted">Foreground · ink</p>
+      </div>
+      <div class="swatch-grid">
+        <div class="tile">
+          <!-- glyph tinted with the token itself, on obsidian -->
+          <div class="ink" style="color:var(--fg-primary)">Aa</div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#EDE4DE</span>
+            <span class="tile__token forge-mono text-fg-muted">--fg-primary</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="ink" style="color:var(--fg-body)">Aa</div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#B8A89E</span>
+            <span class="tile__token forge-mono text-fg-muted">--fg-body</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="ink" style="color:var(--fg-muted)">Aa</div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#7A685C</span>
+            <span class="tile__token forge-mono text-fg-muted">--fg-muted</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="ink" style="color:var(--fg-dim)">Aa</div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#5A4A40</span>
+            <span class="tile__token forge-mono text-fg-muted">--fg-dim</span>
+          </div>
+        </div>
+        <div class="tile">
+          <!-- on-lava is meant to sit ON a lava fill — show it there -->
+          <div class="ink ink--onlava" style="color:var(--fg-on-lava)">Aa</div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#1A0A02</span>
+            <span class="tile__token forge-mono text-fg-muted">--fg-on-lava</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Borders (edges, not fills) ─────────────────────────────────── -->
+    <section class="group">
+      <div class="group__head">
+        <p class="forge-eyebrow forge-eyebrow--muted">Borders · edges</p>
+      </div>
+      <div class="swatch-grid">
+        <div class="tile">
+          <div class="tile__chip tile__chip--border">
+            <div class="border-demo" style="border:1px solid var(--border)"></div>
+          </div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#281C14</span>
+            <span class="tile__token forge-mono text-fg-muted">--border</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip tile__chip--border">
+            <div class="border-demo" style="border:1px solid var(--border-light)"></div>
+          </div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#3A2A20</span>
+            <span class="tile__token forge-mono text-fg-muted">--border-light</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile__chip tile__chip--border">
+            <!-- border-active aliases --lava-500 -->
+            <div class="border-demo" style="border:1px solid var(--border-active)"></div>
+          </div>
+          <div class="tile__meta">
+            <span class="tile__hex forge-small text-fg">#FF4D00</span>
+            <span class="tile__token forge-mono text-fg-muted">--border-active</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

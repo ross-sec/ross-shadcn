@@ -1,0 +1,148 @@
+<!-- @dsCard group="Navigation" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sheet — Forge Glass · Navigation</title>
+<!-- The one styling contract. Every class below is defined here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (positioning/spacing). Component *look* comes from forge-* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem; }
+  .lede { max-width: 60ch; margin: 0.75rem 0 2rem; }
+
+  /* Spec-sheet section headers */
+  .section { margin-top: 2.5rem; }
+  .section > .forge-eyebrow { margin-bottom: 1rem; display: block; }
+
+  /* A framed viewport that stands in for the app window the Sheet slides over.
+     The dimmed backdrop is an inline overlay; the panel is a real forge-sheet. */
+  .viewport {
+    position: relative;
+    height: 420px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+  /* Dimmed obsidian backdrop that a Sheet casts over page content. */
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 3, 6, 0.66);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  /* Docks the drawer to an edge and gives it a comfortable width. */
+  .dock { position: absolute; top: 0; bottom: 0; width: 320px; padding: 0.9rem; }
+  .dock--right { right: 0; }
+  .dock--left  { left: 0; }
+
+  /* The panel fills its dock and lays its slots out as a column. */
+  .panel {
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Nav column between heading and footer action. */
+  .nav-col { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 1rem; }
+  .nav-col .forge-nav__link { display: block; }
+  .footer { margin-top: auto; padding-top: 1.25rem; }
+  .footer .forge-btn { width: 100%; }
+
+  /* Two docked demos side by side (left + right variants). */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <!-- ── Title block ─────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Navigation</p>
+    <h1 class="forge-h1">Sheet <span class="text-lava">drawer</span></h1>
+    <p class="forge-body lede">
+      An edge-docked panel cast in glass, sliding in over a dimmed obsidian
+      backdrop. Built from <code class="forge-mono">forge-sheet</code> plus a
+      column of <code class="forge-mono">forge-nav__link</code> items — no JS
+      required for the look.
+    </p>
+
+    <!-- ── Variant: right side (default) ───────────────────────────────── -->
+    <div class="section">
+      <p class="forge-eyebrow forge-eyebrow--muted">side · right — the default</p>
+      <div class="viewport">
+        <div class="backdrop"></div>
+        <div class="dock dock--right">
+          <div class="forge-sheet panel">
+            <p class="forge-eyebrow">Menu</p>
+            <h2 class="forge-h3" style="margin-top:0.4rem">Navigate</h2>
+            <hr class="forge-divider" style="margin:1rem 0 0" />
+            <nav class="nav-col">
+              <a class="forge-nav__link forge-nav__link--active" href="#">Overview</a>
+              <a class="forge-nav__link" href="#">Components</a>
+              <a class="forge-nav__link" href="#">Materials</a>
+              <a class="forge-nav__link" href="#">Tokens</a>
+            </nav>
+            <div class="footer">
+              <button class="forge-btn forge-btn--primary" type="button">Get started</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Variant: left side ──────────────────────────────────────────── -->
+    <div class="section">
+      <p class="forge-eyebrow forge-eyebrow--muted">side · left — mirrored dock</p>
+      <div class="viewport">
+        <div class="backdrop"></div>
+        <div class="dock dock--left">
+          <div class="forge-sheet panel">
+            <p class="forge-eyebrow">Account</p>
+            <h2 class="forge-h3" style="margin-top:0.4rem">Settings</h2>
+            <hr class="forge-divider" style="margin:1rem 0 0" />
+            <nav class="nav-col">
+              <a class="forge-nav__link forge-nav__link--active" href="#">Profile</a>
+              <a class="forge-nav__link" href="#">Billing</a>
+              <a class="forge-nav__link" href="#">Team</a>
+              <a class="forge-nav__link" href="#">Sign out</a>
+            </nav>
+            <div class="footer">
+              <button class="forge-btn forge-btn--primary" type="button">Save changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Anatomy: the closed/open pair, docked both ways ─────────────── -->
+    <div class="section">
+      <p class="forge-eyebrow forge-eyebrow--muted">Anatomy — panel slots</p>
+      <div class="pair">
+        <div>
+          <p class="forge-small text-fg-muted" style="margin:0 0 .5rem">forge-eyebrow → forge-h3 → forge-divider</p>
+          <div class="forge-sheet">
+            <p class="forge-eyebrow">Filters</p>
+            <h3 class="forge-h3" style="margin-top:0.4rem">Refine</h3>
+            <hr class="forge-divider" style="margin:1rem 0 0" />
+          </div>
+        </div>
+        <div>
+          <p class="forge-small text-fg-muted" style="margin:0 0 .5rem">nav column → footer action</p>
+          <div class="forge-sheet">
+            <nav class="nav-col" style="margin-top:0">
+              <a class="forge-nav__link forge-nav__link--active" href="#">Newest</a>
+              <a class="forge-nav__link" href="#">Popular</a>
+            </nav>
+            <div class="footer" style="padding-top:1rem">
+              <button class="forge-btn forge-btn--primary" type="button">Apply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

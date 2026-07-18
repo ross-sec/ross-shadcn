@@ -1,0 +1,83 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forge Glass — Design Language</title>
+<style>@import url("../styles.css");</style>
+<style>
+  .wrap { max-width: 920px; margin: 0 auto; padding: 3rem 2rem; }
+  .lede { max-width: 60ch; margin: 1rem 0 2.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+  .swatches { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .sw { width: 3.2rem; height: 3.2rem; border-radius: var(--radius-md); border: 1px solid var(--border); }
+  .p { padding: 1.5rem; }
+  @media (max-width: 720px) { .grid, .demo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <p class="forge-eyebrow">Ross CSS · shadcn Set</p>
+    <h1 class="forge-display">Forge <span class="text-lava">Glass</span></h1>
+    <p class="forge-body lede">
+      A lava-on-obsidian system where the accent is a <strong style="color:var(--fg-primary)">material</strong>,
+      not just a color. Flat 2D surfaces simulate cast volcanic glass; 3D components use real refraction.
+      The flat Badge is the same substance as the WebGL Glass Card.
+    </p>
+
+    <p class="forge-eyebrow forge-eyebrow--muted">Palette</p>
+    <div class="swatches">
+      <div class="sw" style="background:var(--bg-deep)"></div>
+      <div class="sw" style="background:var(--bg-card)"></div>
+      <div class="sw" style="background:var(--lava-600)"></div>
+      <div class="sw" style="background:var(--lava-500)"></div>
+      <div class="sw" style="background:var(--lava-400)"></div>
+      <div class="sw" style="background:var(--lava-300)"></div>
+      <div class="sw" style="background:var(--lava-200)"></div>
+      <div class="sw" style="background:var(--fg-primary)"></div>
+    </div>
+
+    <hr class="forge-vein" style="margin:2.5rem 0" />
+
+    <p class="forge-eyebrow forge-eyebrow--muted">The material — one substance, two renderers</p>
+    <div class="demo">
+      <div class="forge-glass forge-glass--hot forge-glass--fringe p">
+        <p class="forge-eyebrow">2D · CSS glass</p>
+        <p class="forge-h3" style="margin-top:.5rem">forge-glass</p>
+        <p class="forge-small" style="margin-top:.4rem">backdrop-blur · refraction edge · inner ember · chromatic fringe</p>
+      </div>
+      <div class="forge-glass forge-glass--frost p">
+        <p class="forge-eyebrow forge-eyebrow--muted">2D · frost variant</p>
+        <p class="forge-h3" style="margin-top:.5rem">forge-glass--frost</p>
+        <p class="forge-small" style="margin-top:.4rem">cooler edge · deeper blur — the same recipe, cooled</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:1rem">
+      <button class="forge-btn forge-btn--primary">Primary</button>
+      <button class="forge-btn forge-btn--glass">Glass</button>
+      <button class="forge-btn forge-btn--outline">Outline</button>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.5rem 0" />
+
+    <p class="forge-eyebrow forge-eyebrow--muted">Principles</p>
+    <div class="grid" style="margin-top:1rem">
+      <div>
+        <p class="forge-h3">Accent as material</p>
+        <p class="forge-small" style="margin-top:.4rem">Lava reads as heat and glass reads as substance. Never a flat fill where the material would do.</p>
+      </div>
+      <div>
+        <p class="forge-h3">Mono is instrumentation</p>
+        <p class="forge-small" style="margin-top:.4rem">JetBrains Mono eyebrows/readouts appear only where data or order is real — specs, versions, metrics.</p>
+      </div>
+      <div>
+        <p class="forge-h3">Dark is the ground</p>
+        <p class="forge-small" style="margin-top:.4rem">Obsidian surfaces carry the light. Foreground is near-white; the glow comes from the accent.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

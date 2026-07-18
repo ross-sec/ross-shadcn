@@ -1,0 +1,181 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Typography — Forge Glass</title>
+<!-- The one styling contract. Every class below must resolve from here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. All type LOOK comes from forge-* classes + tokens. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem; }
+
+  /* Specimen row: mono spec column on the left, the live glyphs on the right. */
+  .spec { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; align-items: baseline; padding: 1.25rem 0; }
+  .spec + .spec { border-top: 1px solid var(--border); }
+  .spec__meta { display: flex; flex-direction: column; gap: 0.35rem; }
+
+  /* Family legend cards up top. */
+  .families { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+
+  @media (max-width: 720px) {
+    .spec { grid-template-columns: 1fr; gap: 0.5rem; }
+    .families { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Foundations · Type</p>
+    <h1 class="forge-display" style="margin-top:.5rem">Type <span class="text-lava">Specimen</span></h1>
+    <p class="forge-body" style="max-width:60ch; margin-top:1rem">
+      The Forge Glass type system: Archivo cuts the display and headings, Inter carries body
+      copy, JetBrains Mono is instrumentation. One scale, three families, obsidian ground.
+    </p>
+
+    <!-- ── Families legend ────────────────────────────────────────────── -->
+    <hr class="forge-divider" style="margin:2rem 0 0" />
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-top:1.75rem">Three families</p>
+    <div class="families">
+      <div class="forge-card">
+        <p class="forge-eyebrow">--font-display</p>
+        <p class="forge-h3" style="margin-top:.5rem; font-family:var(--font-display)">Archivo</p>
+        <p class="forge-small" style="margin-top:.35rem">Display &amp; headings · weight 600–900</p>
+      </div>
+      <div class="forge-card">
+        <p class="forge-eyebrow">--font-body</p>
+        <p class="forge-h3" style="margin-top:.5rem; font-family:var(--font-body)">Inter</p>
+        <p class="forge-small" style="margin-top:.35rem">Body &amp; UI copy · weight 300–700</p>
+      </div>
+      <div class="forge-card">
+        <p class="forge-eyebrow">--font-mono</p>
+        <p class="forge-h3" style="margin-top:.5rem; font-family:var(--font-mono)">JetBrains Mono</p>
+        <p class="forge-small" style="margin-top:.35rem">Specs, versions, metrics · 400–700</p>
+      </div>
+    </div>
+
+    <!-- ── The scale ──────────────────────────────────────────────────── -->
+    <hr class="forge-vein" style="margin:2.5rem 0" />
+    <p class="forge-eyebrow forge-eyebrow--muted">The scale — left-aligned specimen</p>
+
+    <div style="margin-top:1rem">
+
+      <!-- forge-display -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-display</span>
+          <span class="forge-mono">Archivo 900</span>
+          <span class="forge-mono text-fg-muted">--text-display</span>
+          <span class="forge-mono text-fg-muted">clamp 2.5–5.5rem</span>
+        </div>
+        <h2 class="forge-display">Forge</h2>
+      </div>
+
+      <!-- text-lava gradient headline -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">.text-lava</span>
+          <span class="forge-mono">gradient clip</span>
+          <span class="forge-mono text-fg-muted">lava-500 → 300</span>
+        </div>
+        <h2 class="forge-display text-lava">Molten</h2>
+      </div>
+
+      <!-- forge-h1 -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-h1</span>
+          <span class="forge-mono">Archivo 800</span>
+          <span class="forge-mono text-fg-muted">--text-h1</span>
+          <span class="forge-mono text-fg-muted">clamp 2–3rem</span>
+        </div>
+        <h1 class="forge-h1">Cast volcanic glass</h1>
+      </div>
+
+      <!-- forge-h2 -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-h2</span>
+          <span class="forge-mono">Archivo 700</span>
+          <span class="forge-mono text-fg-muted">--text-h2</span>
+          <span class="forge-mono text-fg-muted">clamp 1.5–2rem</span>
+        </div>
+        <h2 class="forge-h2">The accent is a material</h2>
+      </div>
+
+      <!-- forge-h3 -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-h3</span>
+          <span class="forge-mono">Archivo 600</span>
+          <span class="forge-mono text-fg-muted">--text-h3 · 1.25rem</span>
+        </div>
+        <h3 class="forge-h3">Section heading</h3>
+      </div>
+
+      <!-- forge-body -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-body</span>
+          <span class="forge-mono">Inter 400</span>
+          <span class="forge-mono text-fg-muted">--text-body · 1rem</span>
+        </div>
+        <p class="forge-body">
+          Body copy in Inter at a 1.6 line-height. Obsidian carries the light; the foreground
+          sits near-white and the glow comes only from the accent.
+        </p>
+      </div>
+
+      <!-- forge-small -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-small</span>
+          <span class="forge-mono">Inter 400</span>
+          <span class="forge-mono text-fg-muted">--text-sm · 0.875rem</span>
+        </div>
+        <p class="forge-small">
+          Small print, captions and secondary meta. Same voice, quieter register.
+        </p>
+      </div>
+
+      <!-- forge-eyebrow -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-eyebrow</span>
+          <span class="forge-mono">Mono 600</span>
+          <span class="forge-mono text-fg-muted">--text-label · 0.24em</span>
+        </div>
+        <div>
+          <p class="forge-eyebrow">Instrumentation label</p>
+          <p class="forge-eyebrow forge-eyebrow--muted" style="margin-top:.5rem">--muted variant</p>
+        </div>
+      </div>
+
+      <!-- forge-mono -->
+      <div class="spec">
+        <div class="spec__meta">
+          <span class="forge-eyebrow">forge-mono</span>
+          <span class="forge-mono">JetBrains 400</span>
+          <span class="forge-mono text-fg-muted">--text-sm</span>
+        </div>
+        <p class="forge-mono">v2.4.0 · build 0xF0RGE · 1.30 sat · 16px blur</p>
+      </div>
+
+    </div>
+
+    <!-- ── Color helpers footnote ─────────────────────────────────────── -->
+    <hr class="forge-divider" style="margin:2rem 0" />
+    <p class="forge-eyebrow forge-eyebrow--muted">Color helpers</p>
+    <div style="display:flex; flex-wrap:wrap; gap:1.5rem; margin-top:1rem">
+      <span class="forge-body text-fg">.text-fg</span>
+      <span class="forge-body text-fg-body">.text-fg-body</span>
+      <span class="forge-body text-fg-muted">.text-fg-muted</span>
+      <span class="forge-body text-lava">.text-lava</span>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!-- @dsCard group="Glass" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlassCard — Forge Glass</title>
+<!-- The one styling contract. Every forge-* class + token below lives here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/spacing) — the component *look* comes from forge-* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem; }
+  .lede { max-width: 58ch; margin: 1rem 0 2rem; }
+  /* Glass beside 2D in one view — the whole point of the spec sheet. */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .card-foot { margin-top: 1.25rem; }
+  .section { margin-top: 2.5rem; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Glass · kind: 3d</p>
+    <h1 class="forge-display">Glass<span class="text-lava">Card</span></h1>
+    <p class="forge-body lede">
+      A refractive glass card. In the live app it renders as real WebGL
+      (React&nbsp;Three&nbsp;Fiber + MeshTransmissionMaterial); here it is a
+      faithful CSS-glass stand-in so the material reads with no JS. Shown beside
+      a flat 2D card so glass-alongside-solid is visible in one view.
+    </p>
+
+    <hr class="forge-vein" />
+
+    <!-- ── Spec: glass vs 2D, same slots ──────────────────────────────── -->
+    <div class="section">
+      <p class="forge-eyebrow forge-eyebrow--muted">The material — glass beside 2D</p>
+
+      <div class="pair" style="margin-top:1rem">
+
+        <!-- GLASS variant: card slots + cast-glass surface (hot + chromatic fringe). -->
+        <div class="forge-card forge-card--glass forge-glass--hot forge-glass--fringe">
+          <div class="card-head">
+            <p class="forge-eyebrow">Refractive</p>
+            <!-- Muted badge marks this as the WebGL/R3F renderer. -->
+            <span class="forge-badge forge-badge--muted">WebGL · R3F</span>
+          </div>
+          <h2 class="forge-card__title">Cast Glass</h2>
+          <p class="forge-card__desc">
+            Transmission, thickness, and chromatic aberration render the accent
+            as molten substance — light bends through it, an ember glows from below.
+          </p>
+          <div class="card-foot">
+            <button class="forge-btn forge-btn--glass">Inspect material</button>
+          </div>
+        </div>
+
+        <!-- 2D variant: identical slots, flat obsidian fill. -->
+        <div class="forge-card">
+          <div class="card-head">
+            <p class="forge-eyebrow forge-eyebrow--muted">Solid</p>
+          </div>
+          <h2 class="forge-card__title">Flat Card</h2>
+          <p class="forge-card__desc">
+            The same content slots on a solid surface. Use where depth is noise —
+            the glass and the flat card are the same component grammar.
+          </p>
+          <div class="card-foot">
+            <button class="forge-btn forge-btn--primary">Primary action</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.5rem 0" />
+
+    <!-- ── Note ───────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted">Renderer</p>
+    <p class="forge-small" style="margin-top:.4rem;max-width:58ch">
+      This preview is static CSS glass. The real component is
+      <span class="forge-mono">GlassCard.jsx</span> — a React Three Fiber Canvas
+      with an Environment map and MeshTransmissionMaterial. WebGL cannot run in
+      the spec sheet, so the flat forge-glass classes approximate it here.
+    </p>
+
+  </div>
+</body>
+</html>

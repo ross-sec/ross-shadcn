@@ -1,0 +1,93 @@
+<!-- @dsCard group="Display" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Card — Forge Glass</title>
+<!-- The one styling contract. Every forge-* class / token used here is defined in it. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid/gap/spacing). Component *look* comes from forge-* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 58ch; margin: 1rem 0 2.5rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+  .stack { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+  .card-actions { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+  .section { margin-top: 2.5rem; }
+  @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Display · shadcn Set</p>
+    <h1 class="forge-display"><span class="text-lava">Card</span></h1>
+    <p class="forge-body lede">
+      A surface that groups a title, description and actions. The solid
+      <strong style="color:var(--fg-primary)">forge-card</strong> sits on obsidian;
+      the <strong style="color:var(--fg-primary)">forge-card--glass</strong> variant
+      casts the same content as translucent volcanic glass.
+    </p>
+
+    <hr class="forge-vein" style="margin:2.5rem 0" />
+
+    <!-- ── Variants: solid vs glass, same slots ──────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted">Variants — solid · glass, same __title / __desc slots</p>
+    <div class="row">
+
+      <!-- Solid card: default surface on obsidian -->
+      <div class="forge-card">
+        <p class="forge-eyebrow">Solid</p>
+        <h3 class="forge-card__title" style="margin-top:.5rem">Cast Iron Base</h3>
+        <p class="forge-card__desc">
+          Opaque obsidian fill with a hairline border. The default grouping
+          surface — used for dense content where legibility leads.
+        </p>
+        <div class="card-actions">
+          <button class="forge-btn forge-btn--primary">Deploy</button>
+          <button class="forge-btn forge-btn--ghost">Details</button>
+        </div>
+      </div>
+
+      <!-- Glass card: same markup + forge-card--glass -->
+      <div class="forge-card forge-card--glass">
+        <p class="forge-eyebrow">Glass</p>
+        <h3 class="forge-card__title" style="margin-top:.5rem">Molten Glass</h3>
+        <p class="forge-card__desc">
+          Translucent cast-glass surface with backdrop blur and an inner ember
+          glow rising from the base. Same slots — cooler read on the accent.
+        </p>
+        <div class="card-actions">
+          <button class="forge-btn forge-btn--glass">Deploy</button>
+          <button class="forge-btn forge-btn--outline">Details</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Caption: hover behavior (CSS-only, so it can't be shown statically) -->
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-top:1rem">
+      Hover — border warms toward lava-500, a soft 30px ember glow lifts the surface
+    </p>
+
+    <hr class="forge-divider" style="margin:2.5rem 0" />
+
+    <!-- ── Minimal: title + desc only, no footer ─────────────────────── -->
+    <div class="section">
+      <p class="forge-eyebrow forge-eyebrow--muted">Minimal — title + description, no actions</p>
+      <div class="stack">
+        <div class="forge-card">
+          <h3 class="forge-card__title">Forge Telemetry</h3>
+          <p class="forge-card__desc">
+            The footer (children) is optional. A card is just the two text
+            slots when actions aren't needed.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

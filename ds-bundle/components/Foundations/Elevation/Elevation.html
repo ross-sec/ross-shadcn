@@ -1,0 +1,115 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elevation — Forge Glass</title>
+<!-- The one styling contract. Every token / forge-* class below lives here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. All *look* (shadows, glow, color) comes from tokens. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 58ch; margin: 1rem 0 2.5rem; }
+
+  /* Elevation ramp — one tile per shadow/glow token, flat → glowing */
+  .ramp { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.75rem; margin-top: 1.5rem; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+
+  /* Neutral card fill so the shadow token alone carries the elevation read.
+     background/radius are tokens; box-shadow is set per-tile via a token var. */
+  .tile {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  /* Each modifier swaps ONLY the elevation/glow token — nothing else. */
+  .tile--sm    { box-shadow: var(--shadow-sm); }
+  .tile--md    { box-shadow: var(--shadow-md); }
+  .tile--glass { box-shadow: var(--shadow-glass); }
+  .tile--glow  { box-shadow: var(--glow-lava); border-color: var(--border-light); }
+  .tile--glowx { box-shadow: var(--glow-lava-strong); border-color: var(--border-active); }
+
+  .caption { text-align: center; }
+  .caption .token { display: block; margin-top: 0.3rem; }
+
+  @media (max-width: 720px) { .ramp { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <p class="forge-eyebrow">Ross CSS · shadcn Set</p>
+    <h1 class="forge-display">Ele<span class="text-lava">vation</span></h1>
+    <p class="forge-body lede">
+      The depth ramp — from a hairline drop shadow to a molten glow. Elevation is expressed
+      through <strong style="color:var(--fg-primary)">shadow &amp; glow tokens</strong>, never ad-hoc
+      values. Read it left to right: surfaces lift off the obsidian, then start to radiate heat.
+    </p>
+
+    <hr class="forge-vein" style="margin:2.25rem 0" />
+
+    <p class="forge-eyebrow forge-eyebrow--muted">Elevation &amp; glow ramp — flat to glowing</p>
+    <div class="ramp">
+      <!-- 1 · hairline drop — barely off the surface -->
+      <div class="step">
+        <div class="tile tile--sm"></div>
+        <div class="caption">
+          <span class="forge-small text-fg">Hairline</span>
+          <span class="forge-mono token text-fg-muted">--shadow-sm</span>
+        </div>
+      </div>
+
+      <!-- 2 · standard raised card / popover lift -->
+      <div class="step">
+        <div class="tile tile--md"></div>
+        <div class="caption">
+          <span class="forge-small text-fg">Raised</span>
+          <span class="forge-mono token text-fg-muted">--shadow-md</span>
+        </div>
+      </div>
+
+      <!-- 3 · cast-glass elevation — drop + inner refraction edge -->
+      <div class="step">
+        <div class="tile tile--glass"></div>
+        <div class="caption">
+          <span class="forge-small text-fg">Glass</span>
+          <span class="forge-mono token text-fg-muted">--shadow-glass</span>
+        </div>
+      </div>
+
+      <!-- 4 · lava glow — the surface begins to radiate -->
+      <div class="step">
+        <div class="tile tile--glow"></div>
+        <div class="caption">
+          <span class="forge-small text-fg">Glow</span>
+          <span class="forge-mono token text-fg-muted">--glow-lava</span>
+        </div>
+      </div>
+
+      <!-- 5 · molten — hottest emphasis, active/primary surfaces -->
+      <div class="step">
+        <div class="tile tile--glowx"></div>
+        <div class="caption">
+          <span class="forge-small text-fg">Molten</span>
+          <span class="forge-mono token text-fg-muted">--glow-lava-strong</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.5rem 0" />
+
+    <p class="forge-eyebrow forge-eyebrow--muted">Usage</p>
+    <div style="margin-top:1rem; max-width:60ch">
+      <p class="forge-small text-fg-body">
+        Drop shadows (<span class="forge-mono">--shadow-sm</span> → <span class="forge-mono">--shadow-glass</span>)
+        establish stacking order; glow tokens (<span class="forge-mono">--glow-lava</span>,
+        <span class="forge-mono">--glow-lava-strong</span>) signal heat and interactive emphasis.
+        Reserve the glow rung for accent surfaces — primary buttons, active tiles — so it stays meaningful.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

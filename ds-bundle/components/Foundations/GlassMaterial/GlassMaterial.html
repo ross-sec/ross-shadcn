@@ -1,0 +1,189 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glass Material — Forge Glass Foundations</title>
+<!-- The one styling contract. Every token + forge-* class resolves from here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS (grid / spacing). The material *look* comes entirely
+     from the forge-glass classes in the contract — nothing styled here. */
+  .wrap   { max-width: 860px; margin: 0 auto; padding: 2.5rem; }
+  .lede   { max-width: 60ch; margin: 1rem 0 0; }
+
+  /* Vertical rhythm between labeled spec sections. */
+  .section { margin-top: 2.5rem; }
+  .section > .forge-eyebrow { display: block; margin-bottom: 0.9rem; }
+
+  /* Two-up panel grid; collapses to one column on narrow viewports. */
+  .duo  { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  /* Interior padding for each glass panel (layout only). */
+  .p    { padding: 1.5rem; }
+
+  /* Annotated-anatomy layout: a tall hero panel + a legend column. */
+  .anatomy { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; align-items: stretch; }
+  .hero    { min-height: 15rem; display: flex; flex-direction: column; justify-content: flex-end; }
+
+  /* Layer legend: mono caption + one line of plain-language description. */
+  .legend      { display: flex; flex-direction: column; gap: 1.1rem; }
+  .legend__row { display: grid; grid-template-columns: 0.6rem 1fr; gap: 0.75rem; align-items: start; }
+  .legend__dot { width: 0.6rem; height: 0.6rem; border-radius: var(--radius-full); margin-top: 0.35rem; }
+
+  /* Checkerboard backdrop so translucency/blur is unmistakably visible.
+     Uses only contract tokens for its colors. */
+  .checker {
+    padding: 1.25rem;
+    border-radius: var(--radius-xl);
+    background:
+      repeating-conic-gradient(var(--bg-surface) 0deg 90deg, var(--bg-elevated) 90deg 180deg)
+        0 0 / 28px 28px;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 720px) {
+    .duo, .trio, .anatomy { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Masthead ───────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Foundation</p>
+    <h1 class="forge-display">Glass <span class="text-lava">Material</span></h1>
+    <p class="forge-body lede">
+      The signature substance of the system: cast volcanic glass. Every panel is the
+      same recipe — a translucent obsidian fill under a <strong style="color:var(--fg-primary)">refraction
+      sheen</strong>, lit from below by an <strong style="color:var(--fg-primary)">inner ember glow</strong>,
+      edged with a <strong style="color:var(--fg-primary)">chromatic fringe</strong>. Compose the
+      <code class="forge-mono">forge-glass</code> class onto any block, then modify.
+    </p>
+
+    <hr class="forge-vein" style="margin:2rem 0 0" />
+
+    <!-- ── Anatomy: the base material with its layers named ───────────── -->
+    <section class="section">
+      <span class="forge-eyebrow forge-eyebrow--muted">Anatomy · forge-glass (base)</span>
+      <div class="anatomy">
+        <!-- Hero panel sits on a checker so the backdrop-blur reads clearly. -->
+        <div class="checker">
+          <div class="forge-glass hero p">
+            <p class="forge-eyebrow">Base substance</p>
+            <p class="forge-h3" style="margin-top:.4rem">forge-glass</p>
+            <p class="forge-small" style="margin-top:.4rem">
+              backdrop-blur + saturate · translucent obsidian fill · refraction edge · inner ember
+            </p>
+          </div>
+        </div>
+
+        <!-- Legend naming each stacked layer in plain words. -->
+        <div class="legend">
+          <div class="legend__row">
+            <span class="legend__dot" style="background:var(--glass-top-sheen)"></span>
+            <div>
+              <p class="forge-eyebrow">Top refraction sheen</p>
+              <p class="forge-small" style="margin-top:.25rem">
+                A light sweep across the top edge — the <code class="forge-mono">::before</code> layer,
+                screen-blended so it reads as reflected light.
+              </p>
+            </div>
+          </div>
+          <div class="legend__row">
+            <span class="legend__dot" style="background:var(--glass-inner-glow)"></span>
+            <div>
+              <p class="forge-eyebrow">Inner ember glow</p>
+              <p class="forge-small" style="margin-top:.25rem">
+                Heat rising from the base — a radial <code class="forge-mono">::after</code> glow
+                tinted with <code class="forge-mono">--glass-inner-glow</code>.
+              </p>
+            </div>
+          </div>
+          <div class="legend__row">
+            <span class="legend__dot" style="background:var(--glass-edge)"></span>
+            <div>
+              <p class="forge-eyebrow">Refraction edge</p>
+              <p class="forge-small" style="margin-top:.25rem">
+                The cool 1px border + inset highlight from <code class="forge-mono">--shadow-glass</code>
+                that gives the pane a ground, worked lip.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Heat variants: hot vs frost ────────────────────────────────── -->
+    <section class="section">
+      <span class="forge-eyebrow forge-eyebrow--muted">Temperature · --hot &amp; --frost</span>
+      <div class="checker">
+        <div class="duo">
+          <div class="forge-glass forge-glass--hot p">
+            <p class="forge-eyebrow">Molten</p>
+            <p class="forge-h3" style="margin-top:.4rem">forge-glass--hot</p>
+            <p class="forge-small" style="margin-top:.4rem">
+              Hot molten edge + amplified ember. The glass near the fire.
+            </p>
+          </div>
+          <div class="forge-glass forge-glass--frost p">
+            <p class="forge-eyebrow forge-eyebrow--muted">Cooled</p>
+            <p class="forge-h3" style="margin-top:.4rem">forge-glass--frost</p>
+            <p class="forge-small" style="margin-top:.4rem">
+              Deeper blur + cool edge. Same recipe, quenched.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Modifiers: fringe & strong ─────────────────────────────────── -->
+    <section class="section">
+      <span class="forge-eyebrow forge-eyebrow--muted">Modifiers · --fringe &amp; --strong</span>
+      <div class="checker">
+        <div class="duo">
+          <div class="forge-glass forge-glass--fringe p">
+            <p class="forge-eyebrow">Chromatic fringe</p>
+            <p class="forge-h3" style="margin-top:.4rem">forge-glass--fringe</p>
+            <p class="forge-small" style="margin-top:.4rem">
+              Warm inset on one side, cool on the other — light splitting through the pane.
+              The strongest glass read.
+            </p>
+          </div>
+          <div class="forge-glass forge-glass--strong p">
+            <p class="forge-eyebrow">Denser fill</p>
+            <p class="forge-h3" style="margin-top:.4rem">forge-glass--strong</p>
+            <p class="forge-small" style="margin-top:.4rem">
+              A more opaque fill for glass that must carry legible content on busy ground.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── forge-panel: the large surface primitive ───────────────────── -->
+    <section class="section">
+      <span class="forge-eyebrow forge-eyebrow--muted">Surface · forge-panel</span>
+      <div class="checker">
+        <!-- forge-panel = glass + generous padding + larger radius, for laying UI on. -->
+        <div class="forge-glass forge-glass--fringe forge-panel">
+          <p class="forge-eyebrow">Composed surface</p>
+          <p class="forge-h2" style="margin-top:.5rem">forge-glass + forge-panel</p>
+          <p class="forge-body" style="margin-top:.6rem; max-width:52ch">
+            The material as a room to build in — extra padding and a wider radius so
+            nested controls have air. Everything you lay here inherits the ember.
+          </p>
+          <div class="trio" style="margin-top:1.25rem">
+            <button class="forge-btn forge-btn--primary">Primary</button>
+            <button class="forge-btn forge-btn--glass">Glass</button>
+            <button class="forge-btn forge-btn--outline">Outline</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

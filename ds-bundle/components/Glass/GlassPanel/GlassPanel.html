@@ -1,0 +1,90 @@
+<!-- @dsCard group="Glass" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlassPanel — Forge Glass</title>
+<!-- The whole styling contract. Every class/token below is defined here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout only — the component LOOK comes from forge-* classes, never from here. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 56ch; margin: 0.75rem 0 2.25rem; }
+
+  /* Spec-sheet rhythm: each labeled specimen stacks under its eyebrow caption. */
+  .spec { margin-top: 1.25rem; }
+  .spec + .spec { margin-top: 2.25rem; }
+
+  /* Sample UI laid OVER the glass surface. */
+  .panel-body { display: grid; gap: 1rem; }
+  .panel-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  /* Side-by-side variant row (hot / frost). Collapses on narrow screens. */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+
+    <!-- ── Header ─────────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Glass</p>
+    <h1 class="forge-display">Glass<span class="text-lava">Panel</span></h1>
+    <p class="forge-body lede">
+      A cast-glass container surface. UI lives <strong style="color:var(--fg-primary)">on</strong> the
+      panel — the obsidian and any ember glow read through the translucency. The 2D preview is CSS glass;
+      the shipped React component can back the same surface with a real WebGL refraction plane.
+    </p>
+
+    <hr class="forge-vein" style="margin:2.25rem 0" />
+
+    <!-- ── Specimen 1: the panel as a container ───────────────────────────── -->
+    <!-- forge-sheet = the panel surface. Sample UI is laid over it to prove
+         glass-as-container: eyebrow, heading, body, vein divider, two buttons. -->
+    <section class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted">Default · forge-sheet as container</p>
+      <div class="forge-sheet" style="margin-top:1rem">
+        <div class="panel-body">
+          <p class="forge-eyebrow">Deploy · v2.4.0</p>
+          <h2 class="forge-h2">Cast the molten build</h2>
+          <p class="forge-body">
+            Everything on this surface floats over the obsidian ground. The panel refracts and
+            blurs whatever sits behind it, so content stays legible while the material reads as
+            substance rather than a flat fill.
+          </p>
+          <hr class="forge-vein" />
+          <div class="panel-actions">
+            <button class="forge-btn forge-btn--primary">Pour build</button>
+            <button class="forge-btn forge-btn--glass">Inspect</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Specimen 2: surface variants ───────────────────────────────────── -->
+    <!-- forge-glass + forge-panel gives the same material with modifier variants:
+         --hot (molten edge) and --frost (cool, deeper blur). Both are containers. -->
+    <section class="spec">
+      <p class="forge-eyebrow forge-eyebrow--muted">Variants · glass surface modifiers</p>
+      <div class="row">
+        <div class="forge-glass forge-glass--hot forge-glass--fringe forge-panel">
+          <p class="forge-eyebrow">Hot · molten edge</p>
+          <h3 class="forge-h3" style="margin-top:.5rem">forge-glass--hot</h3>
+          <p class="forge-small" style="margin-top:.4rem">
+            Ember-lit border and rising inner glow. Chromatic fringe for the strongest glass read.
+          </p>
+        </div>
+        <div class="forge-glass forge-glass--frost forge-panel">
+          <p class="forge-eyebrow forge-eyebrow--muted">Frost · cooled</p>
+          <h3 class="forge-h3" style="margin-top:.5rem">forge-glass--frost</h3>
+          <p class="forge-small" style="margin-top:.4rem">
+            Deeper blur, cool edge — same recipe, chilled. Best over busy backgrounds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

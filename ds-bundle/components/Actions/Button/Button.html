@@ -1,0 +1,120 @@
+<!-- @dsCard group="Actions" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forge Glass — Button</title>
+<!-- The contract: every token + forge-* class this card uses resolves through here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. The component *look* comes entirely from forge-btn* classes. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 58ch; margin: 1rem 0 2.25rem; }
+  /* Each spec row: mono caption on the left, live buttons on the right. */
+  .spec { display: grid; grid-template-columns: 190px 1fr; gap: 1rem 1.5rem; align-items: center; }
+  .spec + .spec { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
+  .cap { margin: 0; }
+  @media (max-width: 640px) { .spec { grid-template-columns: 1fr; gap: 0.5rem; } }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Actions</p>
+    <h1 class="forge-display"><span class="text-lava">Button</span></h1>
+    <p class="forge-body lede">
+      The primary action control. Four variants share one geometry; lava behaves as a
+      <strong style="color:var(--fg-primary)">material</strong> — hot fill, cast-glass, or bare edge.
+      Compose <code class="forge-mono">forge-btn</code> with one variant and an optional size.
+    </p>
+
+    <hr class="forge-vein" style="margin:0 0 2rem" />
+
+    <!-- ── Variants ─────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-bottom:1.25rem">Variants</p>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">forge-btn--primary</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--primary">Deploy build</button>
+      </div>
+    </div>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">forge-btn--glass</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--glass">Preview</button>
+      </div>
+    </div>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">forge-btn--outline</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--outline">Configure</button>
+      </div>
+    </div>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">forge-btn--ghost</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--ghost">Cancel</button>
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.25rem 0" />
+
+    <!-- ── Sizes ────────────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-bottom:1.25rem">Sizes</p>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">forge-btn--sm</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--primary forge-btn--sm">Small</button>
+      </div>
+    </div>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">(default)</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--primary">Default</button>
+      </div>
+    </div>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">forge-btn--lg</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--primary forge-btn--lg">Large</button>
+      </div>
+    </div>
+
+    <hr class="forge-divider" style="margin:2.25rem 0" />
+
+    <!-- ── State + icon ─────────────────────────────────────────────────── -->
+    <p class="forge-eyebrow forge-eyebrow--muted" style="margin-bottom:1.25rem">State &amp; icon</p>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">[disabled]</p>
+      <div class="row">
+        <button class="forge-btn forge-btn--primary" disabled>Unavailable</button>
+        <button class="forge-btn forge-btn--outline" disabled>Unavailable</button>
+      </div>
+    </div>
+
+    <div class="spec">
+      <p class="forge-eyebrow cap">primary + arrow</p>
+      <div class="row">
+        <!-- gap between label and icon is provided by forge-btn's own layout. -->
+        <button class="forge-btn forge-btn--primary">
+          Continue
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="forge-btn forge-btn--glass">Read more <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

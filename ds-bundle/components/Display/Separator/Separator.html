@@ -1,0 +1,77 @@
+<!-- @dsCard group="Display" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Separator — Forge Glass</title>
+<!-- The one styling contract. Every class below must resolve here. -->
+<style>@import url("../../../styles.css");</style>
+<style>
+  /* Layout-only CSS. Look comes entirely from forge-* classes + tokens. */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .lede { max-width: 60ch; margin: 1rem 0 2.5rem; }
+
+  /* Each spec row: mono caption above the specimen it labels. */
+  .spec { margin-top: 2.25rem; }
+  .spec > .forge-eyebrow { display: block; margin-bottom: 0.9rem; }
+
+  /* Vertical demo: two blocks flanking a vertical separator. */
+  .vrow { display: flex; align-items: stretch; gap: 1.5rem; }
+  .vrow .col { flex: 1; }
+
+  /* A vertical separator is the same 1px seam rotated to a column.
+     forge-vein / forge-divider render height:1px, so for the vertical
+     axis we swap to a 1px-wide, full-height strip via inline sizing. */
+  .v-sep {
+    width: 1px;
+    align-self: stretch;
+    /* keep it from collapsing when the flex row has little content */
+    min-height: 100%;
+  }
+</style>
+</head>
+<body class="forge-root">
+  <div class="wrap">
+    <p class="forge-eyebrow">Ross CSS · shadcn Set · Display</p>
+    <h1 class="forge-display">Separa<span class="text-lava">tor</span></h1>
+    <p class="forge-body lede">
+      A single-pixel seam that divides content. Two reads: a quiet
+      <strong style="color:var(--fg-primary)">divider</strong> for neutral structure,
+      and a glowing molten <strong style="color:var(--fg-primary)">vein</strong> for a
+      charged, load-bearing break. Both run horizontal or vertical.
+    </p>
+
+    <!-- ── Horizontal · divider ─────────────────────────────────────────── -->
+    <div class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">Horizontal · divider — quiet structure</span>
+      <hr class="forge-divider" />
+    </div>
+
+    <!-- ── Horizontal · vein ────────────────────────────────────────────── -->
+    <div class="spec">
+      <span class="forge-eyebrow">Horizontal · vein — molten seam</span>
+      <hr class="forge-vein" />
+    </div>
+
+    <!-- ── Vertical usage ───────────────────────────────────────────────── -->
+    <div class="spec">
+      <span class="forge-eyebrow forge-eyebrow--muted">Vertical · vein between two blocks</span>
+      <div class="vrow">
+        <div class="col">
+          <p class="forge-eyebrow">Spec</p>
+          <p class="forge-h3" style="margin-top:.4rem">Cast glass</p>
+          <p class="forge-small" style="margin-top:.4rem">Translucent obsidian, refraction edge, inner ember glow.</p>
+        </div>
+        <!-- vertical separator: forge-vein sized to a 1px column -->
+        <span class="forge-vein v-sep" role="separator" aria-orientation="vertical"></span>
+        <div class="col">
+          <p class="forge-eyebrow">Renderer</p>
+          <p class="forge-h3" style="margin-top:.4rem">2D · CSS</p>
+          <p class="forge-small" style="margin-top:.4rem">Flat surfaces simulate the same material as the 3D glass.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
